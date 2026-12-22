@@ -952,39 +952,88 @@
     .hero-gauge-fill,
     .disc-details summary::after { transition: none; }
   }
+
+  /* Language toggle (KO / EN) */
+  header.app-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .head-copy { min-width: 0; }
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--fill);
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    min-height: 44px;
+    min-width: 48px;
+    padding: 0 13px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 160ms ease-out, color 160ms ease-out;
+  }
+  .lang-btn:active { transform: scale(.96); }
+  .lang-btn[aria-pressed="true"] {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .lang-btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>컨테이너 적재 계산기</h1>
-    <div class="sub">컨테이너·박스 규격을 넣으면 최대 적재량과 계단식 배치를 계산해요</div>
+  <header class="app-head">
+    <div class="head-copy">
+      <h1 data-i18n="docTitle">컨테이너 적재 계산기</h1>
+      <div class="sub" data-i18n="subtitle">컨테이너·박스 규격을 넣으면 최대 적재량과 계단식 배치를 계산해요</div>
+    </div>
+    <div class="lang-toggle" id="langToggle" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <div class="grid">
     <div class="col">
       <section class="card">
-        <h2 class="sec-title">컨테이너 규격 (내경)</h2>
+        <h2 class="sec-title" data-i18n="secContainer">컨테이너 규격 (내경)</h2>
         <div class="chips" id="contChips">
-          <button type="button" class="chip active" data-c="40hc_rf">40ft HC 냉동</button>
-          <button type="button" class="chip" data-c="40std_rf">40ft 냉동</button>
-          <button type="button" class="chip" data-c="20std_rf">20ft 냉동</button>
-          <button type="button" class="chip" data-c="40hc_dry">40ft HC 드라이</button>
-          <button type="button" class="chip" data-c="20std_dry">20ft 드라이</button>
-          <button type="button" class="chip" data-c="custom">직접 입력</button>
+          <button type="button" class="chip active" data-c="40hc_rf" data-i18n="contChip40hcRf">40ft HC 냉동</button>
+          <button type="button" class="chip" data-c="40std_rf" data-i18n="contChip40stdRf">40ft 냉동</button>
+          <button type="button" class="chip" data-c="20std_rf" data-i18n="contChip20stdRf">20ft 냉동</button>
+          <button type="button" class="chip" data-c="40hc_dry" data-i18n="contChip40hcDry">40ft HC 드라이</button>
+          <button type="button" class="chip" data-c="20std_dry" data-i18n="contChip20stdDry">20ft 드라이</button>
+          <button type="button" class="chip" data-c="custom" data-i18n="contChipCustom">직접 입력</button>
         </div>
         <button type="button" class="picker-btn" id="contFullBtn">
-          <span>전체 규격 보기 · 16종</span>
-          <span class="picker-btn-note">해상 · 화물차</span>
+          <span data-i18n="contPickMain">전체 규격 보기 · 16종</span>
+          <span class="picker-btn-note" data-i18n="contPickNote">해상 · 화물차</span>
         </button>
         <div class="pick-hint" id="contPickHint" hidden></div>
         <div class="fields">
-          <div class="field"><label for="cL">길이 · 앞뒤 (mm)</label><input type="number" id="cL" value="11585" inputmode="numeric"></div>
-          <div class="field"><label for="cW">폭 · 좌우 (mm)</label><input type="number" id="cW" value="2290" inputmode="numeric"></div>
-          <div class="field"><label for="cH">내부 높이 (mm)</label><input type="number" id="cH" value="2554" inputmode="numeric"></div>
-          <div class="field"><label for="cMaxW">최대 허용 중량 (kg)</label><input type="number" id="cMaxW" value="29000" inputmode="numeric"></div>
+          <div class="field"><label for="cL" data-i18n="lblCL">길이 · 앞뒤 (mm)</label><input type="number" id="cL" value="11585" inputmode="numeric"></div>
+          <div class="field"><label for="cW" data-i18n="lblCW">폭 · 좌우 (mm)</label><input type="number" id="cW" value="2290" inputmode="numeric"></div>
+          <div class="field"><label for="cH" data-i18n="lblCH">내부 높이 (mm)</label><input type="number" id="cH" value="2554" inputmode="numeric"></div>
+          <div class="field"><label for="cMaxW" data-i18n="lblCMaxW">최대 허용 중량 (kg)</label><input type="number" id="cMaxW" value="29000" inputmode="numeric"></div>
           <div class="field full">
-            <label for="headroom">상단 여유 높이 · 적재 한계선 (mm)</label>
+            <label for="headroom" data-i18n="lblHeadroom">상단 여유 높이 · 적재 한계선 (mm)</label>
             <input type="number" id="headroom" value="150" inputmode="numeric" min="0">
             <div class="field-hint" id="effHint">냉기 순환 공간 등을 뺀 실제 적재 가능 높이: 2,404mm</div>
           </div>
@@ -992,44 +1041,44 @@
       </section>
 
       <section class="card">
-        <h2 class="sec-title">박스 규격과 목표 수량</h2>
+        <h2 class="sec-title" data-i18n="secBox">박스 규격과 목표 수량</h2>
         <div class="chips" id="boxChips">
-          <button type="button" class="chip active" data-b="export_std">수출 표준 (500×400×300)</button>
-          <button type="button" class="chip" data-b="fish7">7kg 어상자 (545×350×154)</button>
-          <button type="button" class="chip" data-b="post5">우체국 5호 (480×380×340)</button>
-          <button type="button" class="chip" data-b="custom">직접 입력</button>
+          <button type="button" class="chip active" data-b="export_std" data-i18n="boxChipExport">수출 표준 (500×400×300)</button>
+          <button type="button" class="chip" data-b="fish7" data-i18n="boxChipFish7">7kg 어상자 (545×350×154)</button>
+          <button type="button" class="chip" data-b="post5" data-i18n="boxChipPost5">우체국 5호 (480×380×340)</button>
+          <button type="button" class="chip" data-b="custom" data-i18n="boxChipCustom">직접 입력</button>
         </div>
         <button type="button" class="picker-btn" id="boxPickBtn">
-          <span>대표 규격 100종에서 찾기</span>
-          <span class="picker-btn-note">내 저장 포함</span>
+          <span data-i18n="boxPickMain">대표 규격 100종에서 찾기</span>
+          <span class="picker-btn-note" data-i18n="boxPickNote">내 저장 포함</span>
         </button>
         <div class="pick-hint" id="boxPickHint" hidden></div>
         <div class="fields">
-          <div class="field"><label for="bL">길이 · 앞뒤 (mm)</label><input type="number" id="bL" value="500" inputmode="numeric"></div>
-          <div class="field"><label for="bW">폭 · 좌우 (mm)</label><input type="number" id="bW" value="400" inputmode="numeric"></div>
-          <div class="field"><label for="bH">높이 · 위아래 (mm)</label><input type="number" id="bH" value="300" inputmode="numeric"></div>
-          <div class="field"><label for="bKg">박스당 무게 (kg)</label><input type="number" id="bKg" value="12" step="0.5" inputmode="decimal"></div>
-          <div class="field full"><label for="targetQty">목표 적재 수량 (박스)</label><input type="number" id="targetQty" value="800" inputmode="numeric"></div>
+          <div class="field"><label for="bL" data-i18n="lblBL">길이 · 앞뒤 (mm)</label><input type="number" id="bL" value="500" inputmode="numeric"></div>
+          <div class="field"><label for="bW" data-i18n="lblBW">폭 · 좌우 (mm)</label><input type="number" id="bW" value="400" inputmode="numeric"></div>
+          <div class="field"><label for="bH" data-i18n="lblBH">높이 · 위아래 (mm)</label><input type="number" id="bH" value="300" inputmode="numeric"></div>
+          <div class="field"><label for="bKg" data-i18n="lblBKg">박스당 무게 (kg)</label><input type="number" id="bKg" value="12" step="0.5" inputmode="decimal"></div>
+          <div class="field full"><label for="targetQty" data-i18n="lblTargetQty">목표 적재 수량 (박스)</label><input type="number" id="targetQty" value="800" inputmode="numeric"></div>
         </div>
         <label class="toggle-row" for="useVert">
           <span class="toggle-text">
-            <span class="toggle-label">남은 폭에 세워 채우기</span>
-            <span class="toggle-desc">눕혀 쌓고 남은 옆 공간에 박스를 세워 넣어요</span>
+            <span class="toggle-label" data-i18n="vertLabel">남은 폭에 세워 채우기</span>
+            <span class="toggle-desc" data-i18n="vertDesc">눕혀 쌓고 남은 옆 공간에 박스를 세워 넣어요</span>
           </span>
           <span class="switch"><input type="checkbox" id="useVert" checked></span>
         </label>
       </section>
 
       <section class="card">
-        <h2 class="sec-title">자주 쓰는 규격 저장</h2>
-        <div class="sec-hint">지금 입력한 컨테이너·박스 규격과 목표 수량을 통째로 저장해요. ‘대표 규격 100종에서 찾기’의 ‘내 저장’에서도 검색돼요.</div>
+        <h2 class="sec-title" data-i18n="secSave">자주 쓰는 규격 저장</h2>
+        <div class="sec-hint" data-i18n="saveHint">지금 입력한 컨테이너·박스 규격과 목표 수량을 통째로 저장해요. ‘대표 규격 100종에서 찾기’의 ‘내 저장’에서도 검색돼요.</div>
         <div class="save-row">
-          <input type="text" id="presetName" placeholder="예: 40ft 냉동 · 표준 800박스" maxlength="40">
-          <button type="button" class="btn-primary" id="saveBtn">저장</button>
+          <input type="text" id="presetName" placeholder="예: 40ft 냉동 · 표준 800박스" data-i18n-ph="presetPh" maxlength="40">
+          <button type="button" class="btn-primary" id="saveBtn" data-i18n="btnSave">저장</button>
         </div>
         <div class="save-edit" id="saveEdit" hidden>
           <span class="save-edit-text" id="saveEditText"></span>
-          <button type="button" class="btn-ghost" id="saveCancel">취소</button>
+          <button type="button" class="btn-ghost" id="saveCancel" data-i18n="btnCancel">취소</button>
         </div>
         <div class="saved-list" id="savedList"></div>
       </section>
@@ -1038,28 +1087,28 @@
     <div class="col">
       <section class="card hero-card" aria-labelledby="resultTitle">
         <div class="hero-head">
-          <h2 class="hero-title" id="resultTitle">계산 결과</h2>
+          <h2 class="hero-title" id="resultTitle" data-i18n="resultTitle">계산 결과</h2>
           <span class="status-pill ok" id="kStatus">적재 가능</span>
         </div>
         <div class="hero-main">
-          <span class="hero-num" id="kMax">-</span><span class="hero-unit">박스</span>
+          <span class="hero-num" id="kMax">-</span><span class="hero-unit" data-i18n="heroUnit">박스</span>
           <div class="hero-sub" id="kMaxSub">-</div>
         </div>
-        <div class="hero-gauge" id="kRateWrap" role="progressbar" aria-label="목표 대비 적재율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="hero-gauge" id="kRateWrap" role="progressbar" aria-label="목표 대비 적재율" data-i18n-aria="gaugeAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="hero-gauge-fill" id="kRateFill"></div>
         </div>
         <div class="hero-gauge-meta">
-          <span>적재율 <b id="kRate">-</b></span>
+          <span><span data-i18n="rateLabel">적재율</span> <b id="kRate">-</b></span>
           <span id="kRateSub">-</span>
         </div>
         <div class="hero-stats">
           <div class="hero-stat">
-            <div class="hs-label">적재 열 수</div>
+            <div class="hs-label" data-i18n="kRowsLabel">적재 열 수</div>
             <div class="hs-val" id="kRows">-</div>
             <div class="hs-sub" id="kRowsSub">-</div>
           </div>
           <div class="hero-stat">
-            <div class="hs-label">예상 총 무게</div>
+            <div class="hs-label" data-i18n="kWeightLabel">예상 총 무게</div>
             <div class="hs-val" id="kWeight">-</div>
             <div class="hs-sub" id="kWeightSub">-</div>
           </div>
@@ -1067,15 +1116,15 @@
       </section>
 
       <section class="card">
-        <h2 class="sec-title">배치 도면</h2>
+        <h2 class="sec-title" data-i18n="secLayout">배치 도면</h2>
         <div class="canvas-wrap">
           <canvas id="view3d"></canvas>
           <div class="view-bar">
-            <span class="view-hint" id="viewHint">드래그해 상하좌우 회전 · 빨간 점선은 적재 한계선</span>
+            <span class="view-hint" id="viewHint" data-i18n="hintIso">드래그해 상하좌우 회전 · 빨간 점선은 적재 한계선</span>
             <div class="view-btns">
               <button type="button" class="btn-seg active" data-v="iso">3D</button>
-              <button type="button" class="btn-seg" data-v="side">측면</button>
-              <button type="button" class="btn-seg" data-v="front">단면</button>
+              <button type="button" class="btn-seg" data-v="side" data-i18n="btnSide">측면</button>
+              <button type="button" class="btn-seg" data-v="front" data-i18n="btnFront">단면</button>
             </div>
           </div>
         </div>
@@ -1087,26 +1136,26 @@
   </div>
 
   <section class="card disclaimer-card" aria-labelledby="noticeTitle">
-    <h2 class="sec-title" id="noticeTitle">사용 전 주의사항 및 책임 안내</h2>
-    <p class="disc-summary">본 계산 결과는 이론적 참고값입니다. 실제 선적 전 도어 크기·중량 편중·적재 한계선을 반드시 실측 확인해 주세요.</p>
+    <h2 class="sec-title" id="noticeTitle" data-i18n="noticeTitle">사용 전 주의사항 및 책임 안내</h2>
+    <p class="disc-summary" data-i18n="discSummary">본 계산 결과는 이론적 참고값입니다. 실제 선적 전 도어 크기·중량 편중·적재 한계선을 반드시 실측 확인해 주세요.</p>
     <details class="disc-details">
-      <summary>주의사항 4가지 자세히 보기</summary>
+      <summary data-i18n="discToggle">주의사항 4가지 자세히 보기</summary>
       <ol class="disc-list">
         <li>
-          <strong>이론값과 실제 적재량의 차이 (오적재 가능성)</strong>
-          <p>박스 테이핑·배부름(팽창)·포장 오차, 컨테이너 내부 요철·냉동기 증발기 돌출·문틀(Door opening) 크기, 바닥 T-바 구조, 작업자 손공간·완충재 등으로 실제 적재 수량이 계산값보다 적을 수 있습니다.</p>
+          <strong data-i18n="disc1Title">이론값과 실제 적재량의 차이 (오적재 가능성)</strong>
+          <p data-i18n="disc1Body">박스 테이핑·배부름(팽창)·포장 오차, 컨테이너 내부 요철·냉동기 증발기 돌출·문틀(Door opening) 크기, 바닥 T-바 구조, 작업자 손공간·완충재 등으로 실제 적재 수량이 계산값보다 적을 수 있습니다.</p>
         </li>
         <li>
-          <strong>하중·균형·안전 확인 필수</strong>
-          <p>계산기는 균일한 직육면체 기준의 단순 배치만 계산합니다. 하단 박스 압축 강도(파손 위험), 앞뒤·좌우 중량 편중(축중), 고정바(쇼링바)·에어백·라싱 등 고박 작업, 냉동 컨테이너 상단·하단 냉기 순환 공간(레드라인) 준수는 현장에서 별도로 검증해야 합니다.</p>
+          <strong data-i18n="disc2Title">하중·균형·안전 확인 필수</strong>
+          <p data-i18n="disc2Body">계산기는 균일한 직육면체 기준의 단순 배치만 계산합니다. 하단 박스 압축 강도(파손 위험), 앞뒤·좌우 중량 편중(축중), 고정바(쇼링바)·에어백·라싱 등 고박 작업, 냉동 컨테이너 상단·하단 냉기 순환 공간(레드라인) 준수는 현장에서 별도로 검증해야 합니다.</p>
         </li>
         <li>
-          <strong>규격 프리셋의 한계</strong>
-          <p>내장된 컨테이너·화물차·대표 박스 100종 치수는 일반적인 표준 참고값이며, 선사·장비 연식·차량·제조사에 따라 실제 내경과 허용 중량이 다릅니다.</p>
+          <strong data-i18n="disc3Title">규격 프리셋의 한계</strong>
+          <p data-i18n="disc3Body">내장된 컨테이너·화물차·대표 박스 100종 치수는 일반적인 표준 참고값이며, 선사·장비 연식·차량·제조사에 따라 실제 내경과 허용 중량이 다릅니다.</p>
         </li>
         <li>
-          <strong>면책(책임 범위)</strong>
-          <p>본 앱은 사전 적재 계획 수립을 돕는 참고용 도구로, 정확성·완전성을 보증하지 않습니다. 계산 결과를 근거로 실제 선적·운송을 진행하며 발생하는 오적재, 미적재, 화물 파손, 온도 불량, 중량 초과, 운송·통관 지연 및 추가 비용 등 직·간접적 손해에 대해 개발자 및 제공자는 책임을 지지 않습니다.</p>
+          <strong data-i18n="disc4Title">면책(책임 범위)</strong>
+          <p data-i18n="disc4Body">본 앱은 사전 적재 계획 수립을 돕는 참고용 도구로, 정확성·완전성을 보증하지 않습니다. 계산 결과를 근거로 실제 선적·운송을 진행하며 발생하는 오적재, 미적재, 화물 파손, 온도 불량, 중량 초과, 운송·통관 지연 및 추가 비용 등 직·간접적 손해에 대해 개발자 및 제공자는 책임을 지지 않습니다.</p>
         </li>
       </ol>
     </details>
@@ -1116,17 +1165,17 @@
 <div class="scrim" id="boxSheet" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="boxSheetTitle">
     <div class="sheet-head">
-      <h2 class="sheet-title" id="boxSheetTitle">대표 규격 100종에서 찾기</h2>
-      <button type="button" class="btn-ghost sheet-close" id="boxSheetClose">닫기</button>
+      <h2 class="sheet-title" id="boxSheetTitle" data-i18n="boxSheetTitle">대표 규격 100종에서 찾기</h2>
+      <button type="button" class="btn-ghost sheet-close" id="boxSheetClose" data-i18n="btnClose">닫기</button>
     </div>
-    <input type="search" id="boxSearch" class="sheet-search" placeholder="이름·치수 검색 (예: 400×300, 7kg, 우체국)" autocomplete="off" enterkeyhint="search">
+    <input type="search" id="boxSearch" class="sheet-search" placeholder="이름·치수 검색 (예: 400×300, 7kg, 우체국)" data-i18n-ph="boxSearchPh" autocomplete="off" enterkeyhint="search">
     <div class="chips sheet-chips" id="boxFilters">
-      <button type="button" class="chip active" data-f="all">전체</button>
-      <button type="button" class="chip" data-f="mine">내 저장</button>
-      <button type="button" class="chip" data-f="small">소형</button>
-      <button type="button" class="chip" data-f="medium">중형</button>
-      <button type="button" class="chip" data-f="large">대형</button>
-      <button type="button" class="chip" data-f="pallet">팔레트</button>
+      <button type="button" class="chip active" data-f="all" data-i18n="filterAll">전체</button>
+      <button type="button" class="chip" data-f="mine" data-i18n="filterMine">내 저장</button>
+      <button type="button" class="chip" data-f="small" data-i18n="filterSmall">소형</button>
+      <button type="button" class="chip" data-f="medium" data-i18n="filterMedium">중형</button>
+      <button type="button" class="chip" data-f="large" data-i18n="filterLarge">대형</button>
+      <button type="button" class="chip" data-f="pallet" data-i18n="filterPallet">팔레트</button>
     </div>
     <div class="sheet-count" id="boxCount"></div>
     <div class="sheet-notice" id="boxNotice" role="status" hidden></div>
@@ -1137,40 +1186,40 @@
 <div class="scrim" id="contSheet" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="contSheetTitle">
     <div class="sheet-head">
-      <h2 class="sheet-title" id="contSheetTitle">컨테이너 · 화물차 규격</h2>
-      <button type="button" class="btn-ghost sheet-close" id="contSheetClose">닫기</button>
+      <h2 class="sheet-title" id="contSheetTitle" data-i18n="contSheetTitle">컨테이너 · 화물차 규격</h2>
+      <button type="button" class="btn-ghost sheet-close" id="contSheetClose" data-i18n="btnClose">닫기</button>
     </div>
-    <input type="search" id="contSearch" class="sheet-search" placeholder="이름·치수 검색 (예: 45ft, 2440)" autocomplete="off" enterkeyhint="search">
+    <input type="search" id="contSearch" class="sheet-search" placeholder="이름·치수 검색 (예: 45ft, 2440)" data-i18n-ph="contSearchPh" autocomplete="off" enterkeyhint="search">
     <div class="sheet-count" id="contCount"></div>
     <div class="sheet-list" id="contList"></div>
-    <div class="sheet-note">선사·제작사·차종에 따라 치수와 최대 적재 중량이 조금씩 달라요. 실제 배정받은 컨테이너는 도어 표기를 확인하세요.</div>
+    <div class="sheet-note" data-i18n="contSheetNote">선사·제작사·차종에 따라 치수와 최대 적재 중량이 조금씩 달라요. 실제 배정받은 컨테이너는 도어 표기를 확인하세요.</div>
   </div>
 </div>
 
 <script>
 const CONTAINER_GROUPS = [
-  { key: "dry", label: "해상 드라이" },
-  { key: "reefer", label: "해상 냉동 · 상단 여유 150mm" },
-  { key: "pw", label: "팔레트 와이드" },
-  { key: "truck", label: "국내 화물차 (참고 · 여유 0mm)" }
+  { key: "dry", label: "해상 드라이", labelEn: "Sea Dry" },
+  { key: "reefer", label: "해상 냉동 · 상단 여유 150mm", labelEn: "Sea Reefer · 150mm top clearance" },
+  { key: "pw", label: "팔레트 와이드", labelEn: "Pallet Wide" },
+  { key: "truck", label: "국내 화물차 (참고 · 여유 0mm)", labelEn: "Domestic Truck (ref. · 0mm clearance)" }
 ];
 const CONTAINERS = {
-  "20std_dry": { name: "20ft 드라이", group: "dry", L: 5898, W: 2352, H: 2393, maxW: 28200, headroom: 0, isReefer: false },
-  "40std_dry": { name: "40ft 드라이", group: "dry", L: 12032, W: 2352, H: 2393, maxW: 26780, headroom: 0, isReefer: false },
-  "40hc_dry":  { name: "40ft HC 드라이", group: "dry", L: 12032, W: 2352, H: 2698, maxW: 28620, headroom: 0, isReefer: false },
-  "45hc_dry":  { name: "45ft HC 드라이", group: "dry", L: 13556, W: 2352, H: 2698, maxW: 27780, headroom: 0, isReefer: false },
-  "40ot_dry":  { name: "40ft 오픈탑", group: "dry", L: 12032, W: 2352, H: 2348, maxW: 26600, headroom: 0, isReefer: false },
-  "20std_rf":  { name: "20ft 냉동", group: "reefer", L: 5450, W: 2290, H: 2260, maxW: 24000, headroom: 150, isReefer: true },
-  "40std_rf":  { name: "40ft 냉동", group: "reefer", L: 11585, W: 2290, H: 2260, maxW: 28500, headroom: 150, isReefer: true },
-  "40hc_rf":   { name: "40ft HC 냉동", group: "reefer", L: 11585, W: 2290, H: 2554, maxW: 29000, headroom: 150, isReefer: true },
-  "40hc_pw":   { name: "40ft HC PW", group: "pw", L: 12032, W: 2440, H: 2698, maxW: 28580, headroom: 0, isReefer: false },
-  "45hc_pw":   { name: "45ft HC PW", group: "pw", L: 13556, W: 2440, H: 2698, maxW: 29200, headroom: 0, isReefer: false },
-  "truck_1t_low":  { name: "1톤 탑차(저상)", group: "truck", L: 2830, W: 1670, H: 1270, maxW: 1000, headroom: 0, isReefer: false },
-  "truck_1t_high": { name: "1톤 탑차(하이)", group: "truck", L: 2830, W: 1670, H: 1800, maxW: 1000, headroom: 0, isReefer: false },
-  "truck_2_5t":    { name: "2.5톤 탑차", group: "truck", L: 4330, W: 1960, H: 2000, maxW: 2500, headroom: 0, isReefer: false },
-  "truck_3_5t":    { name: "3.5톤 윙바디", group: "truck", L: 5000, W: 2130, H: 2000, maxW: 3500, headroom: 0, isReefer: false },
-  "truck_5t":      { name: "5톤 축 윙바디(7.4m)", group: "truck", L: 7400, W: 2350, H: 2400, maxW: 5000, headroom: 0, isReefer: false },
-  "truck_11t":     { name: "11톤 윙바디(9.6m)", group: "truck", L: 9600, W: 2400, H: 2500, maxW: 11000, headroom: 0, isReefer: false }
+  "20std_dry": { name: "20ft 드라이", nameEn: "20ft Standard Dry", group: "dry", L: 5898, W: 2352, H: 2393, maxW: 28200, headroom: 0, isReefer: false },
+  "40std_dry": { name: "40ft 드라이", nameEn: "40ft Standard Dry", group: "dry", L: 12032, W: 2352, H: 2393, maxW: 26780, headroom: 0, isReefer: false },
+  "40hc_dry":  { name: "40ft HC 드라이", nameEn: "40ft HC Dry", group: "dry", L: 12032, W: 2352, H: 2698, maxW: 28620, headroom: 0, isReefer: false },
+  "45hc_dry":  { name: "45ft HC 드라이", nameEn: "45ft HC Dry", group: "dry", L: 13556, W: 2352, H: 2698, maxW: 27780, headroom: 0, isReefer: false },
+  "40ot_dry":  { name: "40ft 오픈탑", nameEn: "40ft Open Top", group: "dry", L: 12032, W: 2352, H: 2348, maxW: 26600, headroom: 0, isReefer: false },
+  "20std_rf":  { name: "20ft 냉동", nameEn: "20ft Reefer", group: "reefer", L: 5450, W: 2290, H: 2260, maxW: 24000, headroom: 150, isReefer: true },
+  "40std_rf":  { name: "40ft 냉동", nameEn: "40ft Reefer", group: "reefer", L: 11585, W: 2290, H: 2260, maxW: 28500, headroom: 150, isReefer: true },
+  "40hc_rf":   { name: "40ft HC 냉동", nameEn: "40ft HC Reefer", group: "reefer", L: 11585, W: 2290, H: 2554, maxW: 29000, headroom: 150, isReefer: true },
+  "40hc_pw":   { name: "40ft HC PW", nameEn: "40ft HC Pallet Wide", group: "pw", L: 12032, W: 2440, H: 2698, maxW: 28580, headroom: 0, isReefer: false },
+  "45hc_pw":   { name: "45ft HC PW", nameEn: "45ft HC Pallet Wide", group: "pw", L: 13556, W: 2440, H: 2698, maxW: 29200, headroom: 0, isReefer: false },
+  "truck_1t_low":  { name: "1톤 탑차(저상)", nameEn: "1t Box Truck (Low)", group: "truck", L: 2830, W: 1670, H: 1270, maxW: 1000, headroom: 0, isReefer: false },
+  "truck_1t_high": { name: "1톤 탑차(하이)", nameEn: "1t Box Truck (High)", group: "truck", L: 2830, W: 1670, H: 1800, maxW: 1000, headroom: 0, isReefer: false },
+  "truck_2_5t":    { name: "2.5톤 탑차", nameEn: "2.5t Box Truck", group: "truck", L: 4330, W: 1960, H: 2000, maxW: 2500, headroom: 0, isReefer: false },
+  "truck_3_5t":    { name: "3.5톤 윙바디", nameEn: "3.5t Wing Body", group: "truck", L: 5000, W: 2130, H: 2000, maxW: 3500, headroom: 0, isReefer: false },
+  "truck_5t":      { name: "5톤 축 윙바디(7.4m)", nameEn: "5t Wing Body (7.4m)", group: "truck", L: 7400, W: 2350, H: 2400, maxW: 5000, headroom: 0, isReefer: false },
+  "truck_11t":     { name: "11톤 윙바디(9.6m)", nameEn: "11t Wing Body (9.6m)", group: "truck", L: 9600, W: 2400, H: 2500, maxW: 11000, headroom: 0, isReefer: false }
 };
 const CONT_CHIP_KEYS = ["40hc_rf", "40std_rf", "20std_rf", "40hc_dry", "20std_dry"];
 const BOXES = {
@@ -1182,109 +1231,479 @@ const SIZE_LABELS = { small: "소형", medium: "중형", large: "대형", pallet
 
 // 대표 박스/화물 규격 100종 (기본 프리셋 · 읽기 전용)
 const BOX_CATALOG = [
-  { id: "post-1", name: "우체국 1호", L: 220, W: 190, H: 90, kg: 2, size: "small" },
-  { id: "post-2", name: "우체국 2호", L: 270, W: 180, H: 150, kg: 3, size: "small" },
-  { id: "post-2-1", name: "우체국 2호-1", L: 350, W: 250, H: 100, kg: 3, size: "small" },
-  { id: "post-3", name: "우체국 3호", L: 340, W: 250, H: 210, kg: 5, size: "small" },
-  { id: "post-4", name: "우체국 4호", L: 410, W: 310, H: 280, kg: 8, size: "medium" },
-  { id: "post-5", name: "우체국 5호", L: 480, W: 380, H: 340, kg: 10, size: "medium" },
-  { id: "post-5-1", name: "우체국 5호-1", L: 480, W: 380, H: 210, kg: 8, size: "medium" },
-  { id: "post-6", name: "우체국 6호", L: 520, W: 480, H: 400, kg: 15, size: "medium" },
-  { id: "ems-m", name: "우체국 EMS M 박스", L: 380, W: 300, H: 250, kg: 8, size: "small" },
-  { id: "a4-doc", name: "A4 서류 박스", L: 320, W: 240, H: 80, kg: 2, size: "small" },
-  { id: "parcel-clothes", name: "택배 의류 박스", L: 350, W: 280, H: 150, kg: 4, size: "small" },
-  { id: "parcel-shoes", name: "택배 신발 박스", L: 330, W: 220, H: 130, kg: 2.5, size: "small" },
-  { id: "t11-550-550-300", name: "T11 모듈 550×550×300 카톤", L: 550, W: 550, H: 300, kg: 8, size: "medium" },
-  { id: "t11-550-550-400", name: "T11 모듈 550×550×400 카톤", L: 550, W: 550, H: 400, kg: 10, size: "large" },
-  { id: "t11-550-550-600", name: "T11 모듈 550×550×600 카톤", L: 550, W: 550, H: 600, kg: 15, size: "large" },
-  { id: "t11-550-366-300", name: "T11 모듈 550×366×300 카톤", L: 550, W: 366, H: 300, kg: 6, size: "medium" },
-  { id: "t11-550-366-400", name: "T11 모듈 550×366×400 카톤", L: 550, W: 366, H: 400, kg: 8, size: "medium" },
-  { id: "t11-366-366-300", name: "T11 모듈 366×366×300 카톤", L: 366, W: 366, H: 300, kg: 4, size: "medium" },
-  { id: "t11-366-366-450", name: "T11 모듈 366×366×450 카톤", L: 366, W: 366, H: 450, kg: 6, size: "medium" },
-  { id: "t11-1100-550-300", name: "T11 모듈 1100×550×300 카톤", L: 1100, W: 550, H: 300, kg: 12, size: "large" },
-  { id: "t11-1100-550-450", name: "T11 모듈 1100×550×450 카톤", L: 1100, W: 550, H: 450, kg: 16, size: "large" },
-  { id: "t11-1100-366-400", name: "T11 모듈 1100×366×400 카톤", L: 1100, W: 366, H: 400, kg: 12, size: "large" },
-  { id: "p1210-600-500-275", name: "1200×1000 모듈 600×500×275 카톤", L: 600, W: 500, H: 275, kg: 8, size: "medium" },
-  { id: "p1210-600-500-350", name: "1200×1000 모듈 600×500×350 카톤", L: 600, W: 500, H: 350, kg: 10, size: "large" },
-  { id: "p1210-600-500-600", name: "1200×1000 모듈 600×500×600 카톤", L: 600, W: 500, H: 600, kg: 16, size: "large" },
-  { id: "p1210-600-400-300", name: "1200×1000 모듈 600×400×300 카톤", L: 600, W: 400, H: 300, kg: 7, size: "medium" },
-  { id: "p1210-600-400-350", name: "1200×1000 모듈 600×400×350 카톤", L: 600, W: 400, H: 350, kg: 8, size: "medium" },
-  { id: "p1210-600-400-500", name: "1200×1000 모듈 600×400×500 카톤", L: 600, W: 400, H: 500, kg: 12, size: "large" },
-  { id: "p1210-500-500-300", name: "1200×1000 모듈 500×500×300 카톤", L: 500, W: 500, H: 300, kg: 7, size: "medium" },
-  { id: "p1210-500-500-450", name: "1200×1000 모듈 500×500×450 카톤", L: 500, W: 500, H: 450, kg: 10, size: "large" },
-  { id: "p1210-400-400-300", name: "1200×1000 모듈 400×400×300 카톤", L: 400, W: 400, H: 300, kg: 5, size: "medium" },
-  { id: "p1210-400-300-275", name: "1200×1000 모듈 400×300×275 카톤", L: 400, W: 300, H: 275, kg: 4, size: "medium" },
-  { id: "p1208-600-400-275", name: "1200×800 모듈 600×400×275 카톤", L: 600, W: 400, H: 275, kg: 6, size: "medium" },
-  { id: "p1208-600-400-400", name: "1200×800 모듈 600×400×400 카톤", L: 600, W: 400, H: 400, kg: 9, size: "medium" },
-  { id: "p1208-600-400-450", name: "1200×800 모듈 600×400×450 카톤", L: 600, W: 400, H: 450, kg: 10, size: "large" },
-  { id: "p1208-400-300-300", name: "1200×800 모듈 400×300×300 카톤", L: 400, W: 300, H: 300, kg: 4, size: "medium" },
-  { id: "p1208-400-300-350", name: "1200×800 모듈 400×300×350 카톤", L: 400, W: 300, H: 350, kg: 5, size: "medium" },
-  { id: "p1208-400-200-300", name: "1200×800 모듈 400×200×300 카톤", L: 400, W: 200, H: 300, kg: 3, size: "small" },
-  { id: "p1208-600-300-450", name: "1200×800 모듈 600×300×450 카톤", L: 600, W: 300, H: 450, kg: 6, size: "medium" },
-  { id: "p1208-400-200-450", name: "1200×800 모듈 400×200×450 카톤", L: 400, W: 200, H: 450, kg: 4, size: "medium" },
-  { id: "carton-200-150-100", name: "이커머스 소형 카톤 200×150×100", L: 200, W: 150, H: 100, kg: 1, size: "small" },
-  { id: "carton-240-180-120", name: "이커머스 소형 카톤 240×180×120", L: 240, W: 180, H: 120, kg: 1.5, size: "small" },
-  { id: "carton-250-200-150", name: "이커머스 카톤 250×200×150", L: 250, W: 200, H: 150, kg: 2, size: "small" },
-  { id: "carton-280-220-160", name: "이커머스 카톤 280×220×160", L: 280, W: 220, H: 160, kg: 2, size: "small" },
-  { id: "carton-300-220-180", name: "생활잡화 카톤 300×220×180", L: 300, W: 220, H: 180, kg: 3, size: "small" },
-  { id: "carton-300-250-200", name: "생활잡화 카톤 300×250×200", L: 300, W: 250, H: 200, kg: 3, size: "small" },
-  { id: "carton-320-240-200", name: "생활잡화 카톤 320×240×200", L: 320, W: 240, H: 200, kg: 3, size: "small" },
-  { id: "carton-350-250-200", name: "생활잡화 카톤 350×250×200", L: 350, W: 250, H: 200, kg: 4, size: "small" },
-  { id: "carton-350-280-200", name: "생활잡화 카톤 350×280×200", L: 350, W: 280, H: 200, kg: 4, size: "small" },
-  { id: "carton-380-280-220", name: "물류 카톤 380×280×220", L: 380, W: 280, H: 220, kg: 5, size: "small" },
-  { id: "carton-400-300-180", name: "물류 카톤 400×300×180", L: 400, W: 300, H: 180, kg: 5, size: "small" },
-  { id: "carton-400-300-250", name: "물류 카톤 400×300×250", L: 400, W: 300, H: 250, kg: 6, size: "medium" },
-  { id: "carton-420-320-250", name: "물류 카톤 420×320×250", L: 420, W: 320, H: 250, kg: 6, size: "medium" },
-  { id: "carton-450-300-250", name: "물류 카톤 450×300×250", L: 450, W: 300, H: 250, kg: 6, size: "medium" },
-  { id: "carton-450-350-250", name: "물류 카톤 450×350×250", L: 450, W: 350, H: 250, kg: 7, size: "medium" },
-  { id: "carton-500-350-300", name: "물류 카톤 500×350×300", L: 500, W: 350, H: 300, kg: 9, size: "medium" },
-  { id: "carton-500-400-250", name: "물류 카톤 500×400×250", L: 500, W: 400, H: 250, kg: 9, size: "medium" },
-  { id: "carton-550-400-350", name: "물류 카톤 550×400×350", L: 550, W: 400, H: 350, kg: 10, size: "medium" },
-  { id: "carton-550-400-450", name: "물류 카톤 550×400×450", L: 550, W: 400, H: 450, kg: 12, size: "medium" },
-  { id: "carton-600-400-600", name: "물류 카톤 600×400×600", L: 600, W: 400, H: 600, kg: 14, size: "large" },
-  { id: "carton-650-450-400", name: "물류 카톤 650×450×400", L: 650, W: 450, H: 400, kg: 13, size: "large" },
-  { id: "carton-700-500-400", name: "물류 카톤 700×500×400", L: 700, W: 500, H: 400, kg: 15, size: "large" },
-  { id: "carton-750-550-450", name: "물류 카톤 750×550×450", L: 750, W: 550, H: 450, kg: 18, size: "large" },
-  { id: "carton-800-600-500", name: "물류 카톤 800×600×500", L: 800, W: 600, H: 500, kg: 20, size: "large" },
-  { id: "eps-fish-3kg", name: "3kg 스티로폼 어상자", L: 360, W: 260, H: 150, kg: 3, size: "small" },
-  { id: "eps-fish-5kg", name: "5kg 스티로폼 어상자", L: 430, W: 300, H: 155, kg: 5, size: "small" },
-  { id: "eps-fish-7kg", name: "7kg 스티로폼 어상자", L: 545, W: 350, H: 155, kg: 7, size: "small" },
-  { id: "eps-fish-10kg", name: "10kg 스티로폼 어상자", L: 605, W: 410, H: 160, kg: 10, size: "medium" },
-  { id: "eps-fish-15kg", name: "15kg 스티로폼 어상자", L: 680, W: 440, H: 180, kg: 15, size: "medium" },
-  { id: "eps-fish-20kg", name: "20kg 스티로폼 어상자", L: 730, W: 500, H: 200, kg: 20, size: "medium" },
-  { id: "paper-ice-3kg", name: "3kg 종이 아이스박스", L: 300, W: 230, H: 180, kg: 3, size: "small" },
-  { id: "paper-ice-5kg", name: "5kg 종이 아이스박스", L: 380, W: 280, H: 200, kg: 5, size: "small" },
-  { id: "paper-ice-10kg", name: "10kg 종이 아이스박스", L: 450, W: 330, H: 230, kg: 10, size: "medium" },
-  { id: "paper-ice-20kg", name: "20kg 종이 아이스박스", L: 550, W: 400, H: 300, kg: 20, size: "medium" },
-  { id: "water-500-20", name: "500ml 생수 20병 카톤", L: 380, W: 260, H: 225, kg: 11, size: "small" },
-  { id: "drink-500-24", name: "500ml 음료 24병 카톤", L: 400, W: 270, H: 230, kg: 13, size: "small" },
-  { id: "drink-1500-6", name: "1.5L 음료 6병 카톤", L: 300, W: 200, H: 330, kg: 9.5, size: "small" },
-  { id: "drink-2000-6", name: "2L 음료 6병 카톤", L: 330, W: 220, H: 340, kg: 12.5, size: "small" },
-  { id: "can-355-24", name: "355ml 캔 24개입 카톤", L: 390, W: 260, H: 130, kg: 9, size: "small" },
-  { id: "can-500-24", name: "500ml 캔 24개입 카톤", L: 400, W: 270, H: 150, kg: 13, size: "small" },
-  { id: "pet-1800-6", name: "1.8L 페트 6병 카톤", L: 360, W: 250, H: 320, kg: 11, size: "small" },
-  { id: "can-250-30", name: "250ml 캔 30개입 카톤", L: 330, W: 250, H: 130, kg: 8.5, size: "small" },
-  { id: "fruit-5kg", name: "과일 5kg 종이박스", L: 420, W: 320, H: 180, kg: 5, size: "small" },
-  { id: "fruit-10kg", name: "과일 10kg 종이박스", L: 500, W: 360, H: 220, kg: 10, size: "medium" },
-  { id: "veg-10kg", name: "야채 10kg 카톤", L: 520, W: 380, H: 240, kg: 10, size: "medium" },
-  { id: "frozen-10kg", name: "냉동식품 10kg 카톤", L: 520, W: 400, H: 300, kg: 10, size: "medium" },
-  { id: "clothes-mid", name: "의류 중형 카톤", L: 600, W: 450, H: 450, kg: 8, size: "large" },
-  { id: "clothes-large", name: "의류 대형 카톤", L: 700, W: 500, H: 500, kg: 12, size: "large" },
-  { id: "book-std", name: "서적 카톤", L: 450, W: 350, H: 300, kg: 12, size: "medium" },
-  { id: "book-large", name: "서적 대형 카톤", L: 600, W: 450, H: 350, kg: 18, size: "medium" },
-  { id: "monitor-27", name: "27인치 모니터 카톤", L: 700, W: 450, H: 150, kg: 7, size: "medium" },
-  { id: "appliance-small", name: "소형 가전(전자레인지급) 카톤", L: 560, W: 470, H: 360, kg: 12, size: "medium" },
-  { id: "appliance-mid", name: "중형 가전(세탁기급) 카톤", L: 700, W: 750, H: 1000, kg: 70, size: "large" },
-  { id: "appliance-large", name: "대형 가전(냉장고급) 카톤", L: 950, W: 850, H: 1900, kg: 120, size: "large" },
-  { id: "tv-65", name: "65인치 TV 카톤", L: 1650, W: 1000, H: 250, kg: 25, size: "large" },
-  { id: "pallet-t11", name: "T11 팔레트 (1100×1100)", L: 1100, W: 1100, H: 150, kg: 20, size: "pallet" },
-  { id: "pallet-eur", name: "유로팔레트 (1200×800)", L: 1200, W: 800, H: 144, kg: 25, size: "pallet" },
-  { id: "pallet-iso", name: "ISO 팔레트 (1200×1000)", L: 1200, W: 1000, H: 150, kg: 25, size: "pallet" },
-  { id: "pallet-unit-t11", name: "T11 팔레트 적재 유닛", L: 1100, W: 1100, H: 1200, kg: 600, size: "pallet" },
-  { id: "pallet-unit-eur", name: "유로팔레트 적재 유닛", L: 1200, W: 800, H: 1350, kg: 550, size: "pallet" },
+  { id: "post-1", name: "우체국 1호", nameEn: "Korea Post No.1 Box", L: 220, W: 190, H: 90, kg: 2, size: "small" },
+  { id: "post-2", name: "우체국 2호", nameEn: "Korea Post No.2 Box", L: 270, W: 180, H: 150, kg: 3, size: "small" },
+  { id: "post-2-1", name: "우체국 2호-1", nameEn: "Korea Post No.2-1 Box", L: 350, W: 250, H: 100, kg: 3, size: "small" },
+  { id: "post-3", name: "우체국 3호", nameEn: "Korea Post No.3 Box", L: 340, W: 250, H: 210, kg: 5, size: "small" },
+  { id: "post-4", name: "우체국 4호", nameEn: "Korea Post No.4 Box", L: 410, W: 310, H: 280, kg: 8, size: "medium" },
+  { id: "post-5", name: "우체국 5호", nameEn: "Korea Post No.5 Box", L: 480, W: 380, H: 340, kg: 10, size: "medium" },
+  { id: "post-5-1", name: "우체국 5호-1", nameEn: "Korea Post No.5-1 Box", L: 480, W: 380, H: 210, kg: 8, size: "medium" },
+  { id: "post-6", name: "우체국 6호", nameEn: "Korea Post No.6 Box", L: 520, W: 480, H: 400, kg: 15, size: "medium" },
+  { id: "ems-m", name: "우체국 EMS M 박스", nameEn: "Korea Post EMS M Box", L: 380, W: 300, H: 250, kg: 8, size: "small" },
+  { id: "a4-doc", name: "A4 서류 박스", nameEn: "A4 Document Box", L: 320, W: 240, H: 80, kg: 2, size: "small" },
+  { id: "parcel-clothes", name: "택배 의류 박스", nameEn: "Parcel Clothing Box", L: 350, W: 280, H: 150, kg: 4, size: "small" },
+  { id: "parcel-shoes", name: "택배 신발 박스", nameEn: "Parcel Shoes Box", L: 330, W: 220, H: 130, kg: 2.5, size: "small" },
+  { id: "t11-550-550-300", name: "T11 모듈 550×550×300 카톤", nameEn: "T11 Module Carton 550×550×300", L: 550, W: 550, H: 300, kg: 8, size: "medium" },
+  { id: "t11-550-550-400", name: "T11 모듈 550×550×400 카톤", nameEn: "T11 Module Carton 550×550×400", L: 550, W: 550, H: 400, kg: 10, size: "large" },
+  { id: "t11-550-550-600", name: "T11 모듈 550×550×600 카톤", nameEn: "T11 Module Carton 550×550×600", L: 550, W: 550, H: 600, kg: 15, size: "large" },
+  { id: "t11-550-366-300", name: "T11 모듈 550×366×300 카톤", nameEn: "T11 Module Carton 550×366×300", L: 550, W: 366, H: 300, kg: 6, size: "medium" },
+  { id: "t11-550-366-400", name: "T11 모듈 550×366×400 카톤", nameEn: "T11 Module Carton 550×366×400", L: 550, W: 366, H: 400, kg: 8, size: "medium" },
+  { id: "t11-366-366-300", name: "T11 모듈 366×366×300 카톤", nameEn: "T11 Module Carton 366×366×300", L: 366, W: 366, H: 300, kg: 4, size: "medium" },
+  { id: "t11-366-366-450", name: "T11 모듈 366×366×450 카톤", nameEn: "T11 Module Carton 366×366×450", L: 366, W: 366, H: 450, kg: 6, size: "medium" },
+  { id: "t11-1100-550-300", name: "T11 모듈 1100×550×300 카톤", nameEn: "T11 Module Carton 1100×550×300", L: 1100, W: 550, H: 300, kg: 12, size: "large" },
+  { id: "t11-1100-550-450", name: "T11 모듈 1100×550×450 카톤", nameEn: "T11 Module Carton 1100×550×450", L: 1100, W: 550, H: 450, kg: 16, size: "large" },
+  { id: "t11-1100-366-400", name: "T11 모듈 1100×366×400 카톤", nameEn: "T11 Module Carton 1100×366×400", L: 1100, W: 366, H: 400, kg: 12, size: "large" },
+  { id: "p1210-600-500-275", name: "1200×1000 모듈 600×500×275 카톤", nameEn: "1200×1000 Module Carton 600×500×275", L: 600, W: 500, H: 275, kg: 8, size: "medium" },
+  { id: "p1210-600-500-350", name: "1200×1000 모듈 600×500×350 카톤", nameEn: "1200×1000 Module Carton 600×500×350", L: 600, W: 500, H: 350, kg: 10, size: "large" },
+  { id: "p1210-600-500-600", name: "1200×1000 모듈 600×500×600 카톤", nameEn: "1200×1000 Module Carton 600×500×600", L: 600, W: 500, H: 600, kg: 16, size: "large" },
+  { id: "p1210-600-400-300", name: "1200×1000 모듈 600×400×300 카톤", nameEn: "1200×1000 Module Carton 600×400×300", L: 600, W: 400, H: 300, kg: 7, size: "medium" },
+  { id: "p1210-600-400-350", name: "1200×1000 모듈 600×400×350 카톤", nameEn: "1200×1000 Module Carton 600×400×350", L: 600, W: 400, H: 350, kg: 8, size: "medium" },
+  { id: "p1210-600-400-500", name: "1200×1000 모듈 600×400×500 카톤", nameEn: "1200×1000 Module Carton 600×400×500", L: 600, W: 400, H: 500, kg: 12, size: "large" },
+  { id: "p1210-500-500-300", name: "1200×1000 모듈 500×500×300 카톤", nameEn: "1200×1000 Module Carton 500×500×300", L: 500, W: 500, H: 300, kg: 7, size: "medium" },
+  { id: "p1210-500-500-450", name: "1200×1000 모듈 500×500×450 카톤", nameEn: "1200×1000 Module Carton 500×500×450", L: 500, W: 500, H: 450, kg: 10, size: "large" },
+  { id: "p1210-400-400-300", name: "1200×1000 모듈 400×400×300 카톤", nameEn: "1200×1000 Module Carton 400×400×300", L: 400, W: 400, H: 300, kg: 5, size: "medium" },
+  { id: "p1210-400-300-275", name: "1200×1000 모듈 400×300×275 카톤", nameEn: "1200×1000 Module Carton 400×300×275", L: 400, W: 300, H: 275, kg: 4, size: "medium" },
+  { id: "p1208-600-400-275", name: "1200×800 모듈 600×400×275 카톤", nameEn: "1200×800 Module Carton 600×400×275", L: 600, W: 400, H: 275, kg: 6, size: "medium" },
+  { id: "p1208-600-400-400", name: "1200×800 모듈 600×400×400 카톤", nameEn: "1200×800 Module Carton 600×400×400", L: 600, W: 400, H: 400, kg: 9, size: "medium" },
+  { id: "p1208-600-400-450", name: "1200×800 모듈 600×400×450 카톤", nameEn: "1200×800 Module Carton 600×400×450", L: 600, W: 400, H: 450, kg: 10, size: "large" },
+  { id: "p1208-400-300-300", name: "1200×800 모듈 400×300×300 카톤", nameEn: "1200×800 Module Carton 400×300×300", L: 400, W: 300, H: 300, kg: 4, size: "medium" },
+  { id: "p1208-400-300-350", name: "1200×800 모듈 400×300×350 카톤", nameEn: "1200×800 Module Carton 400×300×350", L: 400, W: 300, H: 350, kg: 5, size: "medium" },
+  { id: "p1208-400-200-300", name: "1200×800 모듈 400×200×300 카톤", nameEn: "1200×800 Module Carton 400×200×300", L: 400, W: 200, H: 300, kg: 3, size: "small" },
+  { id: "p1208-600-300-450", name: "1200×800 모듈 600×300×450 카톤", nameEn: "1200×800 Module Carton 600×300×450", L: 600, W: 300, H: 450, kg: 6, size: "medium" },
+  { id: "p1208-400-200-450", name: "1200×800 모듈 400×200×450 카톤", nameEn: "1200×800 Module Carton 400×200×450", L: 400, W: 200, H: 450, kg: 4, size: "medium" },
+  { id: "carton-200-150-100", name: "이커머스 소형 카톤 200×150×100", nameEn: "E-commerce Small Carton 200×150×100", L: 200, W: 150, H: 100, kg: 1, size: "small" },
+  { id: "carton-240-180-120", name: "이커머스 소형 카톤 240×180×120", nameEn: "E-commerce Small Carton 240×180×120", L: 240, W: 180, H: 120, kg: 1.5, size: "small" },
+  { id: "carton-250-200-150", name: "이커머스 카톤 250×200×150", nameEn: "E-commerce Carton 250×200×150", L: 250, W: 200, H: 150, kg: 2, size: "small" },
+  { id: "carton-280-220-160", name: "이커머스 카톤 280×220×160", nameEn: "E-commerce Carton 280×220×160", L: 280, W: 220, H: 160, kg: 2, size: "small" },
+  { id: "carton-300-220-180", name: "생활잡화 카톤 300×220×180", nameEn: "Household Goods Carton 300×220×180", L: 300, W: 220, H: 180, kg: 3, size: "small" },
+  { id: "carton-300-250-200", name: "생활잡화 카톤 300×250×200", nameEn: "Household Goods Carton 300×250×200", L: 300, W: 250, H: 200, kg: 3, size: "small" },
+  { id: "carton-320-240-200", name: "생활잡화 카톤 320×240×200", nameEn: "Household Goods Carton 320×240×200", L: 320, W: 240, H: 200, kg: 3, size: "small" },
+  { id: "carton-350-250-200", name: "생활잡화 카톤 350×250×200", nameEn: "Household Goods Carton 350×250×200", L: 350, W: 250, H: 200, kg: 4, size: "small" },
+  { id: "carton-350-280-200", name: "생활잡화 카톤 350×280×200", nameEn: "Household Goods Carton 350×280×200", L: 350, W: 280, H: 200, kg: 4, size: "small" },
+  { id: "carton-380-280-220", name: "물류 카톤 380×280×220", nameEn: "Logistics Carton 380×280×220", L: 380, W: 280, H: 220, kg: 5, size: "small" },
+  { id: "carton-400-300-180", name: "물류 카톤 400×300×180", nameEn: "Logistics Carton 400×300×180", L: 400, W: 300, H: 180, kg: 5, size: "small" },
+  { id: "carton-400-300-250", name: "물류 카톤 400×300×250", nameEn: "Logistics Carton 400×300×250", L: 400, W: 300, H: 250, kg: 6, size: "medium" },
+  { id: "carton-420-320-250", name: "물류 카톤 420×320×250", nameEn: "Logistics Carton 420×320×250", L: 420, W: 320, H: 250, kg: 6, size: "medium" },
+  { id: "carton-450-300-250", name: "물류 카톤 450×300×250", nameEn: "Logistics Carton 450×300×250", L: 450, W: 300, H: 250, kg: 6, size: "medium" },
+  { id: "carton-450-350-250", name: "물류 카톤 450×350×250", nameEn: "Logistics Carton 450×350×250", L: 450, W: 350, H: 250, kg: 7, size: "medium" },
+  { id: "carton-500-350-300", name: "물류 카톤 500×350×300", nameEn: "Logistics Carton 500×350×300", L: 500, W: 350, H: 300, kg: 9, size: "medium" },
+  { id: "carton-500-400-250", name: "물류 카톤 500×400×250", nameEn: "Logistics Carton 500×400×250", L: 500, W: 400, H: 250, kg: 9, size: "medium" },
+  { id: "carton-550-400-350", name: "물류 카톤 550×400×350", nameEn: "Logistics Carton 550×400×350", L: 550, W: 400, H: 350, kg: 10, size: "medium" },
+  { id: "carton-550-400-450", name: "물류 카톤 550×400×450", nameEn: "Logistics Carton 550×400×450", L: 550, W: 400, H: 450, kg: 12, size: "medium" },
+  { id: "carton-600-400-600", name: "물류 카톤 600×400×600", nameEn: "Logistics Carton 600×400×600", L: 600, W: 400, H: 600, kg: 14, size: "large" },
+  { id: "carton-650-450-400", name: "물류 카톤 650×450×400", nameEn: "Logistics Carton 650×450×400", L: 650, W: 450, H: 400, kg: 13, size: "large" },
+  { id: "carton-700-500-400", name: "물류 카톤 700×500×400", nameEn: "Logistics Carton 700×500×400", L: 700, W: 500, H: 400, kg: 15, size: "large" },
+  { id: "carton-750-550-450", name: "물류 카톤 750×550×450", nameEn: "Logistics Carton 750×550×450", L: 750, W: 550, H: 450, kg: 18, size: "large" },
+  { id: "carton-800-600-500", name: "물류 카톤 800×600×500", nameEn: "Logistics Carton 800×600×500", L: 800, W: 600, H: 500, kg: 20, size: "large" },
+  { id: "eps-fish-3kg", name: "3kg 스티로폼 어상자", nameEn: "3kg EPS Fish Box", L: 360, W: 260, H: 150, kg: 3, size: "small" },
+  { id: "eps-fish-5kg", name: "5kg 스티로폼 어상자", nameEn: "5kg EPS Fish Box", L: 430, W: 300, H: 155, kg: 5, size: "small" },
+  { id: "eps-fish-7kg", name: "7kg 스티로폼 어상자", nameEn: "7kg EPS Fish Box", L: 545, W: 350, H: 155, kg: 7, size: "small" },
+  { id: "eps-fish-10kg", name: "10kg 스티로폼 어상자", nameEn: "10kg EPS Fish Box", L: 605, W: 410, H: 160, kg: 10, size: "medium" },
+  { id: "eps-fish-15kg", name: "15kg 스티로폼 어상자", nameEn: "15kg EPS Fish Box", L: 680, W: 440, H: 180, kg: 15, size: "medium" },
+  { id: "eps-fish-20kg", name: "20kg 스티로폼 어상자", nameEn: "20kg EPS Fish Box", L: 730, W: 500, H: 200, kg: 20, size: "medium" },
+  { id: "paper-ice-3kg", name: "3kg 종이 아이스박스", nameEn: "3kg Paper Ice Box", L: 300, W: 230, H: 180, kg: 3, size: "small" },
+  { id: "paper-ice-5kg", name: "5kg 종이 아이스박스", nameEn: "5kg Paper Ice Box", L: 380, W: 280, H: 200, kg: 5, size: "small" },
+  { id: "paper-ice-10kg", name: "10kg 종이 아이스박스", nameEn: "10kg Paper Ice Box", L: 450, W: 330, H: 230, kg: 10, size: "medium" },
+  { id: "paper-ice-20kg", name: "20kg 종이 아이스박스", nameEn: "20kg Paper Ice Box", L: 550, W: 400, H: 300, kg: 20, size: "medium" },
+  { id: "water-500-20", name: "500ml 생수 20병 카톤", nameEn: "500ml Water 20-Bottle Carton", L: 380, W: 260, H: 225, kg: 11, size: "small" },
+  { id: "drink-500-24", name: "500ml 음료 24병 카톤", nameEn: "500ml Drink 24-Bottle Carton", L: 400, W: 270, H: 230, kg: 13, size: "small" },
+  { id: "drink-1500-6", name: "1.5L 음료 6병 카톤", nameEn: "1.5L Drink 6-Bottle Carton", L: 300, W: 200, H: 330, kg: 9.5, size: "small" },
+  { id: "drink-2000-6", name: "2L 음료 6병 카톤", nameEn: "2L Drink 6-Bottle Carton", L: 330, W: 220, H: 340, kg: 12.5, size: "small" },
+  { id: "can-355-24", name: "355ml 캔 24개입 카톤", nameEn: "355ml Can 24-Pack Carton", L: 390, W: 260, H: 130, kg: 9, size: "small" },
+  { id: "can-500-24", name: "500ml 캔 24개입 카톤", nameEn: "500ml Can 24-Pack Carton", L: 400, W: 270, H: 150, kg: 13, size: "small" },
+  { id: "pet-1800-6", name: "1.8L 페트 6병 카톤", nameEn: "1.8L PET 6-Bottle Carton", L: 360, W: 250, H: 320, kg: 11, size: "small" },
+  { id: "can-250-30", name: "250ml 캔 30개입 카톤", nameEn: "250ml Can 30-Pack Carton", L: 330, W: 250, H: 130, kg: 8.5, size: "small" },
+  { id: "fruit-5kg", name: "과일 5kg 종이박스", nameEn: "Fruit 5kg Paper Box", L: 420, W: 320, H: 180, kg: 5, size: "small" },
+  { id: "fruit-10kg", name: "과일 10kg 종이박스", nameEn: "Fruit 10kg Paper Box", L: 500, W: 360, H: 220, kg: 10, size: "medium" },
+  { id: "veg-10kg", name: "야채 10kg 카톤", nameEn: "Vegetable 10kg Carton", L: 520, W: 380, H: 240, kg: 10, size: "medium" },
+  { id: "frozen-10kg", name: "냉동식품 10kg 카톤", nameEn: "Frozen Food 10kg Carton", L: 520, W: 400, H: 300, kg: 10, size: "medium" },
+  { id: "clothes-mid", name: "의류 중형 카톤", nameEn: "Clothing Medium Carton", L: 600, W: 450, H: 450, kg: 8, size: "large" },
+  { id: "clothes-large", name: "의류 대형 카톤", nameEn: "Clothing Large Carton", L: 700, W: 500, H: 500, kg: 12, size: "large" },
+  { id: "book-std", name: "서적 카톤", nameEn: "Book Carton", L: 450, W: 350, H: 300, kg: 12, size: "medium" },
+  { id: "book-large", name: "서적 대형 카톤", nameEn: "Book Large Carton", L: 600, W: 450, H: 350, kg: 18, size: "medium" },
+  { id: "monitor-27", name: "27인치 모니터 카톤", nameEn: "27-inch Monitor Carton", L: 700, W: 450, H: 150, kg: 7, size: "medium" },
+  { id: "appliance-small", name: "소형 가전(전자레인지급) 카톤", nameEn: "Small Appliance (Microwave-size) Carton", L: 560, W: 470, H: 360, kg: 12, size: "medium" },
+  { id: "appliance-mid", name: "중형 가전(세탁기급) 카톤", nameEn: "Medium Appliance (Washer-size) Carton", L: 700, W: 750, H: 1000, kg: 70, size: "large" },
+  { id: "appliance-large", name: "대형 가전(냉장고급) 카톤", nameEn: "Large Appliance (Fridge-size) Carton", L: 950, W: 850, H: 1900, kg: 120, size: "large" },
+  { id: "tv-65", name: "65인치 TV 카톤", nameEn: "65-inch TV Carton", L: 1650, W: 1000, H: 250, kg: 25, size: "large" },
+  { id: "pallet-t11", name: "T11 팔레트 (1100×1100)", nameEn: "T11 Pallet (1100×1100)", L: 1100, W: 1100, H: 150, kg: 20, size: "pallet" },
+  { id: "pallet-eur", name: "유로팔레트 (1200×800)", nameEn: "Euro Pallet (1200×800)", L: 1200, W: 800, H: 144, kg: 25, size: "pallet" },
+  { id: "pallet-iso", name: "ISO 팔레트 (1200×1000)", nameEn: "ISO Pallet (1200×1000)", L: 1200, W: 1000, H: 150, kg: 25, size: "pallet" },
+  { id: "pallet-unit-t11", name: "T11 팔레트 적재 유닛", nameEn: "T11 Pallet Load Unit", L: 1100, W: 1100, H: 1200, kg: 600, size: "pallet" },
+  { id: "pallet-unit-eur", name: "유로팔레트 적재 유닛", nameEn: "Euro Pallet Load Unit", L: 1200, W: 800, H: 1350, kg: 550, size: "pallet" },
 ];
 
 const $ = id => document.getElementById(id);
+
+/* ---------- 한/영 전환 (KO / EN) ---------- */
+const LANG_KEY = "calc_lang";
+const SIZE_LABELS_EN = { small: "Small", medium: "Medium", large: "Large", pallet: "Pallet" };
+const STR = {
+  ko: {
+    docTitle: "컨테이너 적재 계산기",
+    subtitle: "컨테이너·박스 규격을 넣으면 최대 적재량과 계단식 배치를 계산해요",
+    secContainer: "컨테이너 규격 (내경)",
+    contChip40hcRf: "40ft HC 냉동",
+    contChip40stdRf: "40ft 냉동",
+    contChip20stdRf: "20ft 냉동",
+    contChip40hcDry: "40ft HC 드라이",
+    contChip20stdDry: "20ft 드라이",
+    contChipCustom: "직접 입력",
+    contPickMain: "전체 규격 보기 · 16종",
+    contPickNote: "해상 · 화물차",
+    lblCL: "길이 · 앞뒤 (mm)",
+    lblCW: "폭 · 좌우 (mm)",
+    lblCH: "내부 높이 (mm)",
+    lblCMaxW: "최대 허용 중량 (kg)",
+    lblHeadroom: "상단 여유 높이 · 적재 한계선 (mm)",
+    secBox: "박스 규격과 목표 수량",
+    boxChipExport: "수출 표준 (500×400×300)",
+    boxChipFish7: "7kg 어상자 (545×350×154)",
+    boxChipPost5: "우체국 5호 (480×380×340)",
+    boxChipCustom: "직접 입력",
+    boxPickMain: "대표 규격 100종에서 찾기",
+    boxPickNote: "내 저장 포함",
+    lblBL: "길이 · 앞뒤 (mm)",
+    lblBW: "폭 · 좌우 (mm)",
+    lblBH: "높이 · 위아래 (mm)",
+    lblBKg: "박스당 무게 (kg)",
+    lblTargetQty: "목표 적재 수량 (박스)",
+    vertLabel: "남은 폭에 세워 채우기",
+    vertDesc: "눕혀 쌓고 남은 옆 공간에 박스를 세워 넣어요",
+    secSave: "자주 쓰는 규격 저장",
+    saveHint: "지금 입력한 컨테이너·박스 규격과 목표 수량을 통째로 저장해요. ‘대표 규격 100종에서 찾기’의 ‘내 저장’에서도 검색돼요.",
+    presetPh: "예: 40ft 냉동 · 표준 800박스",
+    btnSave: "저장",
+    btnSaveEdit: "수정 저장",
+    btnCancel: "취소",
+    btnClose: "닫기",
+    resultTitle: "계산 결과",
+    heroUnit: "박스",
+    gaugeAria: "목표 대비 적재율",
+    rateLabel: "적재율",
+    kRowsLabel: "적재 열 수",
+    kWeightLabel: "예상 총 무게",
+    secLayout: "배치 도면",
+    hintIso: "드래그해 상하좌우 회전 · 빨간 점선은 적재 한계선",
+    hintSide: "측면도 · 안쪽(냉동기/벽)에서 입구(도어) 방향",
+    hintFront: "정면 단면 · 한 열의 눕힘·세움 적재 구성",
+    btnSide: "측면",
+    btnFront: "단면",
+    noticeTitle: "사용 전 주의사항 및 책임 안내",
+    discSummary: "본 계산 결과는 이론적 참고값입니다. 실제 선적 전 도어 크기·중량 편중·적재 한계선을 반드시 실측 확인해 주세요.",
+    discToggle: "주의사항 4가지 자세히 보기",
+    disc1Title: "이론값과 실제 적재량의 차이 (오적재 가능성)",
+    disc1Body: "박스 테이핑·배부름(팽창)·포장 오차, 컨테이너 내부 요철·냉동기 증발기 돌출·문틀(Door opening) 크기, 바닥 T-바 구조, 작업자 손공간·완충재 등으로 실제 적재 수량이 계산값보다 적을 수 있습니다.",
+    disc2Title: "하중·균형·안전 확인 필수",
+    disc2Body: "계산기는 균일한 직육면체 기준의 단순 배치만 계산합니다. 하단 박스 압축 강도(파손 위험), 앞뒤·좌우 중량 편중(축중), 고정바(쇼링바)·에어백·라싱 등 고박 작업, 냉동 컨테이너 상단·하단 냉기 순환 공간(레드라인) 준수는 현장에서 별도로 검증해야 합니다.",
+    disc3Title: "규격 프리셋의 한계",
+    disc3Body: "내장된 컨테이너·화물차·대표 박스 100종 치수는 일반적인 표준 참고값이며, 선사·장비 연식·차량·제조사에 따라 실제 내경과 허용 중량이 다릅니다.",
+    disc4Title: "면책(책임 범위)",
+    disc4Body: "본 앱은 사전 적재 계획 수립을 돕는 참고용 도구로, 정확성·완전성을 보증하지 않습니다. 계산 결과를 근거로 실제 선적·운송을 진행하며 발생하는 오적재, 미적재, 화물 파손, 온도 불량, 중량 초과, 운송·통관 지연 및 추가 비용 등 직·간접적 손해에 대해 개발자 및 제공자는 책임을 지지 않습니다.",
+    boxSheetTitle: "대표 규격 100종에서 찾기",
+    boxSearchPh: "이름·치수 검색 (예: 400×300, 7kg, 우체국)",
+    filterAll: "전체",
+    filterMine: "내 저장",
+    filterSmall: "소형",
+    filterMedium: "중형",
+    filterLarge: "대형",
+    filterPallet: "팔레트",
+    contSheetTitle: "컨테이너 · 화물차 규격",
+    contSearchPh: "이름·치수 검색 (예: 45ft, 2440)",
+    contSheetNote: "선사·제작사·차종에 따라 치수와 최대 적재 중량이 조금씩 달라요. 실제 배정받은 컨테이너는 도어 표기를 확인하세요.",
+    adSlotNote: "[외부 웹 배포용 광고 슬롯] AdSense 코드 또는 쿠팡파트너스 배너를 이 영역에 넣으세요.",
+    adSlotLegal: "※ 쿠팡파트너스 링크 게시 시 필수 문구: \"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\"",
+    sizeSmall: "소형",
+    sizeMedium: "중형",
+    sizeLarge: "대형",
+    sizePallet: "팔레트",
+    hintSelected: "선택: {name}{grp}",
+    hintCatalogSelected: "대표 규격 선택: {name}",
+    badgeMine: "내 저장",
+    badgeCurrent: "선택됨",
+    specHeadroom: "여유 {mm}mm",
+    specVert: "세움 채움",
+    specTarget: "목표 {n}박스",
+    btnDelete: "삭제",
+    btnDeleteArm: "한 번 더",
+    btnApply: "적용",
+    btnEdit: "수정",
+    noticeDeleted: "‘{name}’ 규격을 삭제했어요.",
+    custom: "직접 입력",
+    specMax: "최대 {n}kg",
+    specTopClear: "상단 여유 {mm}mm",
+    countSaved: "내 저장 {n}개",
+    countSearchAll: "검색 결과 {n}개 · 대표 100종 + 내 저장 {s}개",
+    countAll: "대표 100종 + 내 저장 {s}개",
+    countFilter: "{label} {n}개 · 대표 100종 기준",
+    emptySavedMine: "저장된 규격이 아직 없어요. 이 화면을 닫고 ‘자주 쓰는 규격 저장’에서 추가해 보세요.",
+    emptySearch: "검색 결과가 없어요. 이름이나 치수 숫자(예: 400 300, 7kg)로 다시 찾아보세요.",
+    contCountSearch: "검색 결과 {n} / 16종",
+    contCountAll: "16종",
+    emptyCont: "검색 결과가 없어요. 이름이나 치수 숫자(예: 40ft, 2440)로 다시 찾아보세요.",
+    effHintClear: "상단 {h}mm 여유 반영 · 실제 적재 가능 높이 {eff}mm",
+    effHintFull: "상단 여유 없음 · 내부 높이 {eff}mm 전체 사용",
+    limitWeight: "중량 기준",
+    limitVolume: "부피 기준",
+    maxSub: "{by} · 최대 {rows}열 × 열당 {per}박스",
+    statusNoFit: "적재 불가",
+    statusOver: "{n}박스 초과",
+    statusFits: "적재 가능",
+    rateCheckSize: "박스 크기 확인",
+    rateSpare: "여유 {n}박스",
+    noticeTooBig: "컨테이너 내부 규격보다 박스가 커서 적재할 수 없습니다. 치수를 다시 확인해 주세요.",
+    reasonWeight: "허용 중량({t}t) 제한 때문입니다. 공간이 남아도 중량을 넘기면 선적할 수 없어요.",
+    reasonVolume: "공간(부피) 제한 때문입니다. 컨테이너를 추가하거나 수량을 줄여야 해요.",
+    noticeOver: "목표 수량 {target}박스가 최대 {max}박스를 초과해요. {reason}",
+    noticeFloorFilled: "안쪽 벽부터 입구(도어)까지 {rows}열 바닥을 모두 채워 쏠림을 줄였어요. 도어 앞 여유는 약 {gap}cm입니다.",
+    rowN: "{n}열",
+    rowRange: "{s}~{e}열",
+    planRowMain: "{label} · {layers}단 (열당 {per}박스)",
+    vertPart: " + 세움 {cols}줄×{layers}단",
+    vertPartShort: " + 세움 {n}줄",
+    planDescInner: "안쪽 구간 · 눕힘 {cols}줄×{layers}단{vert} · 높이 {h}m",
+    planDescStep: "계단식 지지 구간 · 눕힘 {cols}줄×{layers}단{vert} · 높이 {h}m",
+    boxesN: "{n}박스",
+    planLastMain: "{row}열 · 입구 마무리 열",
+    planLastDesc: "도어 앞 잔여 수량 배치",
+    noticeLowQty: "수량이 적어 바닥 전체 1단을 못 채워요. 안쪽 {rows}열에만 낮게 쌓고, 입구 쪽은 고정바(쇼링바)나 완충재로 막아 주세요.",
+    planLowMain: "1~{rows}열 · 저단 적재",
+    planLowDesc: "소량 적재 · 고정바(쇼링바) 사용 권장",
+    kRowsVal: "{a}/{b}열",
+    kRowsSubFlat: "눕힘 {cols}줄",
+    kRowsSubVert: " + 세움 {n}줄",
+    kWeightSub: "허용 {t}t",
+    lblFrontReefer: "안쪽(냉동기)",
+    lblFrontWall: "안쪽(벽)",
+    lblDoor: "입구(도어)",
+    layerN: "{n}단",
+    frontFlat: "{cols}×{layers}단",
+    colN: "{n}줄",
+    uprightN: "세움{n}",
+    frontSummary: "눕힘 {flat}줄{vert} · 좌우 여유 {rem}mm",
+    axisWidth: "가로 {n}줄",
+    axisWidthVert: "가로 {cols}+{vert}줄",
+    badgeAngle: "좌우 {yaw}° · 상하 {pitch}°",
+    badgeCount: "{rows}열 · {boxes}박스",
+    savedEmpty: "저장된 규격이 아직 없어요.",
+    savedSpec: "{dims}mm · {kg}kg · {cont} · 목표 {target}박스",
+    editingText: "‘{name}’ 수정 중 · 저장을 누르면 덮어써요"
+  },
+  en: {
+    docTitle: "Container Load Calculator",
+    subtitle: "Enter container and box dimensions to calculate max capacity and a stepped loading plan",
+    secContainer: "Container dimensions (internal)",
+    contChip40hcRf: "40ft HC Reefer",
+    contChip40stdRf: "40ft Reefer",
+    contChip20stdRf: "20ft Reefer",
+    contChip40hcDry: "40ft HC Dry",
+    contChip20stdDry: "20ft Standard Dry",
+    contChipCustom: "Custom",
+    contPickMain: "All presets · 16 types",
+    contPickNote: "Sea · Truck",
+    lblCL: "Length · front-back (mm)",
+    lblCW: "Width · left-right (mm)",
+    lblCH: "Internal height (mm)",
+    lblCMaxW: "Max payload (kg)",
+    lblHeadroom: "Top clearance · load limit line (mm)",
+    secBox: "Box dimensions & target quantity",
+    boxChipExport: "Export standard (500×400×300)",
+    boxChipFish7: "7kg Fish Box (545×350×154)",
+    boxChipPost5: "Korea Post No.5 (480×380×340)",
+    boxChipCustom: "Custom",
+    boxPickMain: "Browse 100 common box sizes",
+    boxPickNote: "incl. saved",
+    lblBL: "Length · front-back (mm)",
+    lblBW: "Width · left-right (mm)",
+    lblBH: "Height · up-down (mm)",
+    lblBKg: "Weight per box (kg)",
+    lblTargetQty: "Target quantity (boxes)",
+    vertLabel: "Fill leftover width upright",
+    vertDesc: "Stack boxes flat, then stand them upright in the leftover side space",
+    secSave: "Save frequent presets",
+    saveHint: "Saves the current container and box dimensions with the target quantity as one preset. Also searchable under ‘Saved’ in ‘Browse 100 common box sizes’.",
+    presetPh: "e.g. 40ft Reefer · standard 800 boxes",
+    btnSave: "Save",
+    btnSaveEdit: "Update",
+    btnCancel: "Cancel",
+    btnClose: "Close",
+    resultTitle: "Result",
+    heroUnit: "boxes",
+    gaugeAria: "Load rate vs target",
+    rateLabel: "Load rate",
+    kRowsLabel: "Rows loaded",
+    kWeightLabel: "Est. total weight",
+    secLayout: "Loading layout",
+    hintIso: "Drag to rotate · red dashed line is the load limit",
+    hintSide: "Side view · from the front (reefer/wall) to the door",
+    hintFront: "Front view · flat and upright layout of one row",
+    btnSide: "Side",
+    btnFront: "Front",
+    noticeTitle: "Notes & Liability Notice",
+    discSummary: "These results are theoretical estimates. Always verify door opening size, weight distribution, and the load limit line on site before actual loading.",
+    discToggle: "View all 4 notes in detail",
+    disc1Title: "Theoretical vs. actual capacity (risk of misloading)",
+    disc1Body: "Actual capacity may fall short of the calculation due to box taping, bulging, packing tolerances, internal obstructions, reefer evaporator protrusion, door opening size, T-bar flooring, worker hand space, and dunnage.",
+    disc2Title: "Load, balance, and safety checks are required",
+    disc2Body: "The calculator only computes a simple layout of uniform rectangular boxes. Bottom-box compression strength (crush risk), front-back and left-right weight imbalance (axle load), securing with shoring bars, airbags, and lashing, and cold-air circulation clearances (red line) in refrigerated containers must be verified separately on site.",
+    disc3Title: "Limits of size presets",
+    disc3Body: "The built-in dimensions for containers, trucks, and the 100 box presets are typical reference values. Actual internal dimensions and payload limits vary by carrier, equipment age, vehicle, and manufacturer.",
+    disc4Title: "Disclaimer (scope of liability)",
+    disc4Body: "This app is a reference tool to assist with pre-load planning and does not guarantee accuracy or completeness. The developer and provider are not liable for any direct or indirect loss arising from loading or shipping based on these results, including misloading, short loading, cargo damage, temperature deviation, over-weight, transport or customs delays, and additional costs.",
+    boxSheetTitle: "Browse 100 Common Box Sizes",
+    boxSearchPh: "Search name or size (e.g. 400×300, 7kg, post)",
+    filterAll: "All",
+    filterMine: "Saved",
+    filterSmall: "Small",
+    filterMedium: "Medium",
+    filterLarge: "Large",
+    filterPallet: "Pallet",
+    contSheetTitle: "Container & Truck Presets",
+    contSearchPh: "Search name or size (e.g. 45ft, 2440)",
+    contSheetNote: "Dimensions and max payload vary slightly by carrier, manufacturer, and truck model. Always check the door plate on the container assigned to you.",
+    adSlotNote: "[External web ad slot] Place your AdSense code or Coupang Partners banner in this area.",
+    adSlotLegal: "※ Required wording for Coupang Partners links: \"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\"",
+    sizeSmall: "Small",
+    sizeMedium: "Medium",
+    sizeLarge: "Large",
+    sizePallet: "Pallet",
+    hintSelected: "Selected: {name}{grp}",
+    hintCatalogSelected: "Preset selected: {name}",
+    badgeMine: "Saved",
+    badgeCurrent: "Selected",
+    specHeadroom: "clearance {mm}mm",
+    specVert: "upright fill",
+    specTarget: "target {n} boxes",
+    btnDelete: "Delete",
+    btnDeleteArm: "Tap again",
+    btnApply: "Apply",
+    btnEdit: "Edit",
+    noticeDeleted: "Deleted preset “{name}”.",
+    custom: "Custom",
+    specMax: "max {n}kg",
+    specTopClear: "top clearance {mm}mm",
+    countSaved: "Saved {n}",
+    countSearchAll: "{n} results · 100 presets + {s} saved",
+    countAll: "100 presets + {s} saved",
+    countFilter: "{label}: {n} · from 100 presets",
+    emptySavedMine: "No saved presets yet. Close this sheet and add one under ‘Save frequent presets’.",
+    emptySearch: "No matching boxes. Try a name or dimensions (e.g. 400 300, 7kg).",
+    contCountSearch: "{n} results / 16 types",
+    contCountAll: "16 types",
+    emptyCont: "No matching containers. Try a name or dimensions (e.g. 40ft, 2440).",
+    effHintClear: "Top clearance {h}mm applied · usable stacking height {eff}mm",
+    effHintFull: "No top clearance · using full internal height {eff}mm",
+    limitWeight: "Weight-limited",
+    limitVolume: "Volume-limited",
+    maxSub: "{by} · max {rows} rows × {per} boxes/row",
+    statusNoFit: "Does not fit",
+    statusOver: "{n} boxes over",
+    statusFits: "Fits",
+    rateCheckSize: "Check box size",
+    rateSpare: "{n} boxes spare",
+    noticeTooBig: "The box is larger than the container's internal dimensions. Please check the dimensions.",
+    reasonWeight: "Limited by max payload ({t}t). Even with space left, cargo over the weight limit cannot be shipped.",
+    reasonVolume: "Limited by space (volume). Add another container or reduce the quantity.",
+    noticeOver: "Target {target} boxes exceeds the max of {max} boxes. {reason}",
+    noticeFloorFilled: "Filled all {rows} rows on the floor from the front wall to the door to reduce shifting. Gap at the door is about {gap}cm.",
+    rowN: "Row {n}",
+    rowRange: "Rows {s}–{e}",
+    planRowMain: "{label} · {layers} layers ({per} boxes/row)",
+    vertPart: " + upright {cols} cols×{layers} layers",
+    vertPartShort: " + Up {n}",
+    planDescInner: "Front section · flat {cols} cols×{layers} layers{vert} · height {h}m",
+    planDescStep: "Stepped support section · flat {cols} cols×{layers} layers{vert} · height {h}m",
+    boxesN: "{n} boxes",
+    planLastMain: "Row {row} · final row at door",
+    planLastDesc: "Partial load at the door end",
+    noticeLowQty: "The quantity is too small to fill even one full layer across the floor. Stack low in the front {rows} rows and brace the door end with a shoring bar or dunnage.",
+    planLowMain: "Rows 1–{rows} · low stack",
+    planLowDesc: "Small load · shoring bar recommended",
+    kRowsVal: "{a}/{b} rows",
+    kRowsSubFlat: "Flat {cols} cols",
+    kRowsSubVert: " + Upright {n} cols",
+    kWeightSub: "Max {t}t",
+    lblFrontReefer: "Front(Reefer)",
+    lblFrontWall: "Front(Wall)",
+    lblDoor: "Door",
+    layerN: "Lyr {n}",
+    frontFlat: "{cols}×{layers} Lyr",
+    colN: "Col {n}",
+    uprightN: "Up {n}",
+    frontSummary: "Flat {flat}{vert} · Side gap {rem}mm",
+    axisWidth: "W: {n}",
+    axisWidthVert: "W: {cols}+{vert}",
+    badgeAngle: "Yaw {yaw}° · Pitch {pitch}°",
+    badgeCount: "{rows} rows · {boxes} boxes",
+    savedEmpty: "No saved presets yet.",
+    savedSpec: "{dims}mm · {kg}kg · {cont} · target {target} boxes",
+    editingText: "Editing “{name}” · press Save to overwrite"
+  }
+};
+
+function getInitialLang() {
+  try {
+    const q = new URLSearchParams(window.location.search).get("lang");
+    if (q && /^(ko|en)$/i.test(q)) return q.toLowerCase();
+  } catch {}
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === "ko" || saved === "en") return saved;
+  } catch {}
+  return "ko";
+}
+let lang = getInitialLang();
+
+function t(key, vars) {
+  const table = STR[lang] || STR.ko;
+  let s = Object.prototype.hasOwnProperty.call(table, key) ? table[key] : (STR.ko[key] != null ? STR.ko[key] : key);
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? String(vars[k]) : m));
+  return s;
+}
+function contName(c) { return (lang === "en" && c.nameEn) ? c.nameEn : c.name; }
+function groupName(g) { return (lang === "en" && g.labelEn) ? g.labelEn : g.label; }
+function boxName(item) { return (lang === "en" && item.nameEn) ? item.nameEn : item.name; }
+function sizeLabel(size) {
+  const cap = { small: "Small", medium: "Medium", large: "Large", pallet: "Pallet" }[size] || "Small";
+  return t("size" + cap);
+}
+function catalogNameForLang(name) {
+  if (!name || lang !== "en") return name || "";
+  const hit = BOX_CATALOG.find(it => it.name === name);
+  return hit ? (hit.nameEn || name) : name;
+}
+
+function applyLang(next) {
+  if (next === "ko" || next === "en") lang = next;
+  document.documentElement.lang = lang;
+  document.title = t("docTitle");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+  });
+  document.querySelectorAll("#langToggle .lang-btn").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  });
+  const hintKey = viewMode === "side" ? "hintSide" : viewMode === "front" ? "hintFront" : "hintIso";
+  $("viewHint").textContent = t(hintKey);
+  if (typeof editingKey !== "undefined" && editingKey) {
+    $("saveBtn").textContent = t("btnSaveEdit");
+    const ep = getSavedPresets().find(x => x.key === editingKey);
+    if (ep) $("saveEditText").textContent = t("editingText", { name: ep.name || `${ep.bL}×${ep.bW}×${ep.bH}` });
+  }
+  syncContUI();
+  syncBoxUI();
+  recalc();
+  renderSaved();
+  if (!$("boxSheet").hidden) renderBoxSheet();
+  if (!$("contSheet").hidden) renderContSheet();
+}
+
 let viewMode = "iso";
 let rotAngle = -0.58;
 let elevAngle = 0.34;
@@ -1307,7 +1726,7 @@ function syncContUI() {
   if (c && !CONT_CHIP_KEYS.includes(currentContKey)) {
     const group = CONTAINER_GROUPS.find(g => g.key === c.group);
     btn.classList.add("active");
-    hint.textContent = `선택: ${c.name}${group ? ` · ${group.label}` : ""}`;
+    hint.textContent = t("hintSelected", { name: contName(c), grp: group ? ` · ${groupName(group)}` : "" });
     hint.hidden = false;
   } else {
     btn.classList.remove("active");
@@ -1322,7 +1741,7 @@ function syncBoxUI() {
   });
   const hint = $("boxPickHint");
   if (currentBoxKey === "custom" && currentCatalogName) {
-    hint.textContent = `대표 규격 선택: ${currentCatalogName}`;
+    hint.textContent = t("hintCatalogSelected", { name: catalogNameForLang(currentCatalogName) });
     hint.hidden = false;
   } else {
     hint.hidden = true;
@@ -1513,14 +1932,14 @@ function makeCatalogRow(item) {
   main.className = "li-main";
   const nameEl = document.createElement("span");
   nameEl.className = "li-name";
-  nameEl.textContent = item.name;
+  nameEl.textContent = boxName(item);
   const specEl = document.createElement("span");
   specEl.className = "li-spec";
   specEl.textContent = `${item.L}×${item.W}×${item.H}mm · ${item.kg}kg`;
   main.append(nameEl, specEl);
   const tag = document.createElement("span");
   tag.className = "li-tag";
-  tag.textContent = SIZE_LABELS[item.size];
+  tag.textContent = sizeLabel(item.size);
   btn.append(main, tag);
   btn.addEventListener("click", () => applyCatalogBox(item));
   return btn;
@@ -1541,15 +1960,15 @@ function makeSavedRow(entry) {
   nameEl.textContent = p.name || `${p.bL}×${p.bW}×${p.bH}`;
   const badge = document.createElement("span");
   badge.className = "badge-mine";
-  badge.textContent = "내 저장";
+  badge.textContent = t("badgeMine");
   top.append(nameEl, badge);
 
   const specEl = document.createElement("span");
   specEl.className = "li-spec";
   const bits = [`${p.bL}×${p.bW}×${p.bH}mm`, `${p.bKg}kg`, contName];
-  if (+p.headroom > 0) bits.push(`여유 ${p.headroom}mm`);
-  if (p.useVert) bits.push("세움 채움");
-  bits.push(`목표 ${Number(p.targetQty || 0).toLocaleString()}박스`);
+  if (+p.headroom > 0) bits.push(t("specHeadroom", { mm: p.headroom }));
+  if (p.useVert) bits.push(t("specVert"));
+  bits.push(t("specTarget", { n: Number(p.targetQty || 0).toLocaleString() }));
   specEl.textContent = bits.join(" · ");
   main.append(top, specEl);
   main.addEventListener("click", () => {
@@ -1560,18 +1979,18 @@ function makeSavedRow(entry) {
   const del = document.createElement("button");
   del.type = "button";
   del.className = "li-del";
-  del.textContent = "삭제";
+  del.textContent = t("btnDelete");
   let armed = false;
   let armTimer = 0;
   del.addEventListener("click", () => {
     if (!armed) {
       armed = true;
-      del.textContent = "한 번 더";
+      del.textContent = t("btnDeleteArm");
       del.classList.add("armed");
       clearTimeout(armTimer);
       armTimer = setTimeout(() => {
         armed = false;
-        del.textContent = "삭제";
+        del.textContent = t("btnDelete");
         del.classList.remove("armed");
       }, 2600);
       return;
@@ -1579,7 +1998,7 @@ function makeSavedRow(entry) {
     clearTimeout(armTimer);
     localStorage.removeItem(key);
     if (editingKey === key) resetEditing();
-    showBoxNotice(`‘${p.name || `${p.bL}×${p.bW}×${p.bH}`}’ 규격을 삭제했어요.`);
+    showBoxNotice(t("noticeDeleted", { name: p.name || `${p.bL}×${p.bW}×${p.bH}` }));
     renderBoxSheet();
     renderSaved();
   });
@@ -1598,18 +2017,18 @@ function makeContainerRow(key, c) {
   top.className = "li-top";
   const nameEl = document.createElement("span");
   nameEl.className = "li-name";
-  nameEl.textContent = c.name;
+  nameEl.textContent = contName(c);
   top.append(nameEl);
   if (key === currentContKey) {
     const badge = document.createElement("span");
     badge.className = "badge-cur";
-    badge.textContent = "선택됨";
+    badge.textContent = t("badgeCurrent");
     top.append(badge);
   }
   const specEl = document.createElement("span");
   specEl.className = "li-spec";
-  let spec = `${c.L.toLocaleString()}×${c.W.toLocaleString()}×${c.H.toLocaleString()}mm · 최대 ${c.maxW.toLocaleString()}kg`;
-  if (c.headroom > 0) spec += ` · 상단 여유 ${c.headroom}mm`;
+  let spec = `${c.L.toLocaleString()}×${c.W.toLocaleString()}×${c.H.toLocaleString()}mm · ${t("specMax", { n: c.maxW.toLocaleString() })}`;
+  if (c.headroom > 0) spec += ` · ${t("specTopClear", { mm: c.headroom })}`;
   specEl.textContent = spec;
   main.append(top, specEl);
   btn.append(main);
@@ -1631,9 +2050,10 @@ function renderBoxSheet() {
     const size = sizeByVolume(+p.bL, +p.bW, +p.bH);
     if (boxSheetFilter === "mine" || boxSheetFilter === "all" || boxSheetFilter === size) {
       const cont = CONTAINERS[p.contKey];
-      const contName = cont ? cont.name : "직접 입력";
-      if (matchesTokens(tokens, { text: [p.name || "", `${p.bKg}kg`, contName, "내 저장"], nums: [p.bL, p.bW, p.bH, p.cL, p.cW, p.cH, p.cMaxW, p.targetQty] })) {
-        rows.push({ kind: "saved", p, key: p.key, contName });
+      const contLabel = cont ? contName(cont) : t("custom");
+      const contAll = cont ? `${cont.name} ${cont.nameEn || ""}` : "직접 입력 Custom";
+      if (matchesTokens(tokens, { text: [p.name || "", p.boxName || "", `${p.bKg}kg`, contAll, contLabel, "내 저장 Saved"], nums: [p.bL, p.bW, p.bH, p.cL, p.cW, p.cH, p.cMaxW, p.targetQty] })) {
+        rows.push({ kind: "saved", p, key: p.key, contName: contLabel });
       }
     }
   });
@@ -1641,7 +2061,7 @@ function renderBoxSheet() {
   if (boxSheetFilter !== "mine") {
     BOX_CATALOG.forEach(item => {
       if (boxSheetFilter === "all" || boxSheetFilter === item.size) {
-        if (matchesTokens(tokens, { text: [item.name, `${item.kg}kg`, SIZE_LABELS[item.size]], nums: [item.L, item.W, item.H] })) {
+        if (matchesTokens(tokens, { text: [item.name, item.nameEn || "", `${item.kg}kg`, SIZE_LABELS[item.size], SIZE_LABELS_EN[item.size]], nums: [item.L, item.W, item.H] })) {
           rows.push({ kind: "catalog", item });
         }
       }
@@ -1649,21 +2069,21 @@ function renderBoxSheet() {
   }
 
   if (boxSheetFilter === "mine") {
-    $("boxCount").textContent = `내 저장 ${rows.length}개`;
+    $("boxCount").textContent = t("countSaved", { n: rows.length });
   } else if (boxSheetFilter === "all") {
     $("boxCount").textContent = tokens.length
-      ? `검색 결과 ${rows.length}개 · 대표 100종 + 내 저장 ${saved.length}개`
-      : `대표 100종 + 내 저장 ${saved.length}개`;
+      ? t("countSearchAll", { n: rows.length, s: saved.length })
+      : t("countAll", { s: saved.length });
   } else {
-    $("boxCount").textContent = `${SIZE_LABELS[boxSheetFilter]} ${rows.length}개 · 대표 100종 기준`;
+    $("boxCount").textContent = t("countFilter", { label: sizeLabel(boxSheetFilter), n: rows.length });
   }
 
   if (!rows.length) {
     const empty = document.createElement("div");
     empty.className = "sheet-empty";
     empty.textContent = boxSheetFilter === "mine"
-      ? "저장된 규격이 아직 없어요. 이 화면을 닫고 ‘자주 쓰는 규격 저장’에서 추가해 보세요."
-      : "검색 결과가 없어요. 이름이나 치수 숫자(예: 400 300, 7kg)로 다시 찾아보세요.";
+      ? t("emptySavedMine")
+      : t("emptySearch");
     list.appendChild(empty);
     return;
   }
@@ -1683,12 +2103,12 @@ function renderContSheet() {
     const keys = Object.keys(CONTAINERS).filter(k => CONTAINERS[k].group === g.key);
     const matched = keys.filter(k => {
       const c = CONTAINERS[k];
-      return matchesTokens(tokens, { text: [c.name, g.label, "컨테이너 화물차"], nums: [c.L, c.W, c.H, c.maxW, c.headroom] });
+      return matchesTokens(tokens, { text: [c.name, c.nameEn || "", g.label, g.labelEn || "", "컨테이너 화물차 container truck"], nums: [c.L, c.W, c.H, c.maxW, c.headroom] });
     });
     if (!matched.length) return;
     const label = document.createElement("div");
     label.className = "sheet-group-label";
-    label.textContent = g.label;
+    label.textContent = groupName(g);
     list.appendChild(label);
     matched.forEach(k => {
       list.appendChild(makeContainerRow(k, CONTAINERS[k]));
@@ -1696,11 +2116,11 @@ function renderContSheet() {
     });
   });
 
-  $("contCount").textContent = tokens.length ? `검색 결과 ${shown} / 16종` : "16종";
+  $("contCount").textContent = tokens.length ? t("contCountSearch", { n: shown }) : t("contCountAll");
   if (!shown) {
     const empty = document.createElement("div");
     empty.className = "sheet-empty";
-    empty.textContent = "검색 결과가 없어요. 이름이나 치수 숫자(예: 40ft, 2440)로 다시 찾아보세요.";
+    empty.textContent = t("emptyCont");
     list.appendChild(empty);
   }
 }
@@ -1752,12 +2172,8 @@ document.querySelectorAll(".view-btns .btn-seg").forEach(btn => {
     if (viewMode === "iso") {
       rotAngle = -0.58;
       elevAngle = 0.34;
-      $("viewHint").textContent = "드래그해 상하좌우 회전 · 빨간 점선은 적재 한계선";
-    } else if (viewMode === "side") {
-      $("viewHint").textContent = "측면도 · 안쪽(냉동기/벽)에서 입구(도어) 방향";
-    } else {
-      $("viewHint").textContent = "정면 단면 · 한 열의 눕힘·세움 적재 구성";
     }
+    $("viewHint").textContent = t(viewMode === "iso" ? "hintIso" : viewMode === "side" ? "hintSide" : "hintFront");
     draw();
   });
 });
@@ -1809,8 +2225,8 @@ function recalc() {
 
   const isReefer = CONTAINERS[currentContKey] ? CONTAINERS[currentContKey].isReefer : (headroom > 0);
   $("effHint").textContent = headroom > 0
-    ? `상단 ${headroom.toLocaleString()}mm 여유 반영 · 실제 적재 가능 높이 ${effH.toLocaleString()}mm`
-    : `상단 여유 없음 · 내부 높이 ${effH.toLocaleString()}mm 전체 사용`;
+    ? t("effHintClear", { h: headroom.toLocaleString(), eff: effH.toLocaleString() })
+    : t("effHintFull", { eff: effH.toLocaleString() });
 
   const bL = Math.max(50, +$("bL").value || 500);
   const bW = Math.max(50, +$("bW").value || 400);
@@ -1829,10 +2245,10 @@ function recalc() {
   const maxByVol = rowsMax * fullRow.total;
   const maxByWeight = Math.floor(cMaxW / bKg);
   const maxTotal = Math.min(maxByVol, maxByWeight);
-  const limitBy = maxByWeight < maxByVol ? "중량 기준" : "부피 기준";
+  const limitBy = t(maxByWeight < maxByVol ? "limitWeight" : "limitVolume");
 
   $("kMax").textContent = maxTotal.toLocaleString();
-  $("kMaxSub").textContent = `${limitBy} · 최대 ${rowsMax}열 × 열당 ${fullRow.total}박스`;
+  $("kMaxSub").textContent = t("maxSub", { by: limitBy, rows: rowsMax, per: fullRow.total });
 
   const rate = maxTotal > 0 ? Math.round((target / maxTotal) * 100) : 0;
   $("kRate").textContent = `${rate}%`;
@@ -1845,16 +2261,16 @@ function recalc() {
   pill.className = "status-pill";
   if (maxTotal <= 0) {
     pill.classList.add("warn");
-    pill.textContent = "적재 불가";
-    $("kRateSub").textContent = "박스 크기 확인";
+    pill.textContent = t("statusNoFit");
+    $("kRateSub").textContent = t("rateCheckSize");
   } else if (target > maxTotal) {
     pill.classList.add("warn");
-    pill.textContent = `${(target - maxTotal).toLocaleString()}박스 초과`;
+    pill.textContent = t("statusOver", { n: (target - maxTotal).toLocaleString() });
     $("kRateSub").textContent = limitBy;
   } else {
     pill.classList.add("ok");
-    pill.textContent = "적재 가능";
-    $("kRateSub").textContent = `여유 ${(maxTotal - target).toLocaleString()}박스`;
+    pill.textContent = t("statusFits");
+    $("kRateSub").textContent = t("rateSpare", { n: (maxTotal - target).toLocaleString() });
   }
 
   const rowsData = [];
@@ -1871,12 +2287,12 @@ function recalc() {
   }
 
   if (maxTotal <= 0) {
-    showNotice("danger", "컨테이너 내부 규격보다 박스가 커서 적재할 수 없습니다. 치수를 다시 확인해 주세요.");
+    showNotice("danger", t("noticeTooBig"));
   } else if (target > maxTotal) {
     const reason = maxByWeight < maxByVol
-      ? `허용 중량(${(cMaxW/1000).toFixed(1)}t) 제한 때문입니다. 공간이 남아도 중량을 넘기면 선적할 수 없어요.`
-      : `공간(부피) 제한 때문입니다. 컨테이너를 추가하거나 수량을 줄여야 해요.`;
-    showNotice("danger", `목표 수량 ${target.toLocaleString()}박스가 최대 ${maxTotal.toLocaleString()}박스를 초과해요. ${reason}`);
+      ? t("reasonWeight", { t: (cMaxW/1000).toFixed(1) })
+      : t("reasonVolume");
+    showNotice("danger", t("noticeOver", { target: target.toLocaleString(), max: maxTotal.toLocaleString(), reason }));
     const capRows = Math.min(rowsMax, Math.ceil(maxTotal / Math.max(1, fullRow.total)));
     let rem = maxTotal;
     for (let r = 0; r < capRows; r++) {
@@ -1923,36 +2339,36 @@ function recalc() {
         }
       }
       const gapCm = ((cL - rowsMax * bL) / 10).toFixed(1);
-      showNotice("info", `안쪽 벽부터 입구(도어)까지 ${rowsMax}열 바닥을 모두 채워 쏠림을 줄였어요. 도어 앞 여유는 약 ${gapCm}cm입니다.`);
+      showNotice("info", t("noticeFloorFilled", { rows: rowsMax, gap: gapCm }));
 
       if (nHi > 0) {
-        const label = nHi === 1 ? `1열` : `1~${nHi}열`;
-        const vertTxt = vertCols > 0 ? ` + 세움 ${vertCols}줄×${mHi.vertLayers}단` : "";
+        const label = nHi === 1 ? t("rowN", { n: 1 }) : t("rowRange", { s: 1, e: nHi });
+        const vertTxt = vertCols > 0 ? t("vertPart", { cols: vertCols, layers: mHi.vertLayers }) : "";
         listEl.appendChild(makePlanRow(
           "var(--blue)",
-          `${label} · ${hi}단 (열당 ${mHi.total}박스)`,
-          `안쪽 구간 · 눕힘 ${cols}줄×${hi}단${vertTxt} · 높이 ${((hi*bH)/1000).toFixed(2)}m`,
-          `${(nHi * mHi.total).toLocaleString()}박스`
+          t("planRowMain", { label, layers: hi, per: mHi.total }),
+          t("planDescInner", { cols, layers: hi, vert: vertTxt, h: ((hi*bH)/1000).toFixed(2) }),
+          t("boxesN", { n: (nHi * mHi.total).toLocaleString() })
         ));
       }
       const loFullRows = (lastQty === mLo.total) ? nLo : Math.max(0, nLo - 1);
       if (loFullRows > 0) {
         const sR = nHi + 1, eR = nHi + loFullRows;
-        const label = sR === eR ? `${sR}열` : `${sR}~${eR}열`;
-        const vertTxt = vertCols > 0 ? ` + 세움 ${vertCols}줄×${mLo.vertLayers}단` : "";
+        const label = sR === eR ? t("rowN", { n: sR }) : t("rowRange", { s: sR, e: eR });
+        const vertTxt = vertCols > 0 ? t("vertPart", { cols: vertCols, layers: mLo.vertLayers }) : "";
         listEl.appendChild(makePlanRow(
           "var(--teal)",
-          `${label} · ${lo}단 (열당 ${mLo.total}박스)`,
-          `계단식 지지 구간 · 눕힘 ${cols}줄×${lo}단${vertTxt} · 높이 ${((lo*bH)/1000).toFixed(2)}m`,
-          `${(loFullRows * mLo.total).toLocaleString()}박스`
+          t("planRowMain", { label, layers: lo, per: mLo.total }),
+          t("planDescStep", { cols, layers: lo, vert: vertTxt, h: ((lo*bH)/1000).toFixed(2) }),
+          t("boxesN", { n: (loFullRows * mLo.total).toLocaleString() })
         ));
       }
       if (lastQty !== mLo.total && nLo > 0) {
         listEl.appendChild(makePlanRow(
           "var(--amber)",
-          `${rowsMax}열 · 입구 마무리 열`,
-          `도어 앞 잔여 수량 배치`,
-          `${lastQty.toLocaleString()}박스`
+          t("planLastMain", { row: rowsMax }),
+          t("planLastDesc"),
+          t("boxesN", { n: lastQty.toLocaleString() })
         ));
       }
     } else {
@@ -1966,22 +2382,22 @@ function recalc() {
         const l = Math.max(1, Math.min(lowLayers, Math.ceil(q / Math.max(1, cols))));
         rowsData.push({ layers: l, vertLayers: q === mLow.total ? mLow.vertLayers : 0, group: r === usedRows - 1 ? 2 : 0, total: q });
       }
-      showNotice("info", `수량이 적어 바닥 전체 1단을 못 채워요. 안쪽 ${usedRows}열에만 낮게 쌓고, 입구 쪽은 고정바(쇼링바)나 완충재로 막아 주세요.`);
+      showNotice("info", t("noticeLowQty", { rows: usedRows }));
       listEl.appendChild(makePlanRow(
         "var(--blue)",
-        `1~${usedRows}열 · 저단 적재`,
-        `소량 적재 · 고정바(쇼링바) 사용 권장`,
-        `${target.toLocaleString()}박스`
+        t("planLowMain", { rows: usedRows }),
+        t("planLowDesc"),
+        t("boxesN", { n: target.toLocaleString() })
       ));
     }
   }
 
-  $("kRows").textContent = `${rowsData.length}/${rowsMax}열`;
-  $("kRowsSub").textContent = `눕힘 ${cols}줄${vertCols ? ` + 세움 ${vertCols}줄` : ""}`;
+  $("kRows").textContent = t("kRowsVal", { a: rowsData.length, b: rowsMax });
+  $("kRowsSub").textContent = t("kRowsSubFlat", { cols }) + (vertCols ? t("kRowsSubVert", { n: vertCols }) : "");
   const actualQty = Math.min(target, maxTotal);
   const totalKg = actualQty * bKg;
   $("kWeight").textContent = `${(totalKg / 1000).toFixed(2)}t`;
-  $("kWeightSub").textContent = `허용 ${(cMaxW / 1000).toFixed(1)}t`;
+  $("kWeightSub").textContent = t("kWeightSub", { t: (cMaxW / 1000).toFixed(1) });
 
   lastPlan = { cL, cW, cH, effH, headroom, isReefer, bL, bW, bH, cols, vertCols, rowsData };
   draw();
@@ -2033,7 +2449,7 @@ function draw() {
     { top: "#FCD34D", side: "#B45309", front: "#F59E0B" }
   ];
 
-  const frontName = isReefer ? "안쪽(냉동기)" : "안쪽(벽)";
+  const frontName = t(isReefer ? "lblFrontReefer" : "lblFrontWall");
 
   if (viewMode === "side") {
     const padX = 28, padY = 34;
@@ -2102,7 +2518,7 @@ function draw() {
     ctx.textAlign = "left";
     ctx.fillText(frontName, ox, oy - cH * scale - 8);
     ctx.textAlign = "right";
-    ctx.fillText("입구(도어)", ox + cL * scale, oy - cH * scale - 8);
+    ctx.fillText(t("lblDoor"), ox + cL * scale, oy - cH * scale - 8);
 
     // 측면도 숫자 표기: 가로(하단)=열 번호, 세로(왼쪽)=단수
     const rowPx = bL * scale;
@@ -2119,7 +2535,7 @@ function draw() {
       }
       if (r === 0 || (r + 1) % 5 === 0 || r === rowsData.length - 1) {
         ctx.fillStyle = isDark ? "#94A3B8" : "#64748B";
-        ctx.fillText(r === rowsData.length - 1 ? `${r + 1}열` : String(r + 1), cxRow, Math.min(h - 4, oy + 14));
+        ctx.fillText(r === rowsData.length - 1 ? t("rowN", { n: r + 1 }) : String(r + 1), cxRow, Math.min(h - 4, oy + 14));
       }
     });
     // 세로(왼쪽 바깥) 단수 눈금
@@ -2130,7 +2546,7 @@ function draw() {
       if (l === 1 || l % lStep === 0 || l === maxRowLayers) {
         const ly = oy - (l - 0.5) * bH * scale + 3;
         ctx.fillStyle = isDark ? "#94A3B8" : "#64748B";
-        ctx.fillText(l === maxRowLayers ? `${l}단` : String(l), ox - 5, ly);
+        ctx.fillText(l === maxRowLayers ? t("layerN", { n: l }) : String(l), ox - 5, ly);
       }
     }
     return;
@@ -2213,7 +2629,7 @@ function draw() {
       const flatCenterX = ox + (cols * bW * scale) / 2;
       const flatTopY = oy - row.layers * bH * scale - 5;
       ctx.fillStyle = isDark ? "#93C5FD" : "#1D4ED8";
-      ctx.fillText(`${cols}×${row.layers}단`, flatCenterX, Math.max(oy - cH * scale + 11, flatTopY));
+      ctx.fillText(t("frontFlat", { cols, layers: row.layers }), flatCenterX, Math.max(oy - cH * scale + 11, flatTopY));
     }
     if (vertCols > 0 && row.vertLayers > 0) {
       const vertCenterX = vStart + (vertCols * bH * scale) / 2;
@@ -2229,13 +2645,13 @@ function draw() {
       if (c === 0 || (c + 1) % cStep === 0 || c === cols - 1) {
         const cxCol = ox + (c + 0.5) * bW * scale;
         ctx.fillStyle = isDark ? "#94A3B8" : "#64748B";
-        ctx.fillText(c === cols - 1 && vertCols === 0 ? `${c + 1}줄` : String(c + 1), cxCol, Math.min(h - 4, oy + 14));
+        ctx.fillText(c === cols - 1 && vertCols === 0 ? t("colN", { n: c + 1 }) : String(c + 1), cxCol, Math.min(h - 4, oy + 14));
       }
     }
     if (vertCols > 0) {
       const vMidX = vStart + (vertCols * bH * scale) / 2;
       ctx.fillStyle = isDark ? "#93C5FD" : "#1D4ED8";
-      ctx.fillText(`세움${vertCols}`, vMidX, Math.min(h - 4, oy + 14));
+      ctx.fillText(t("uprightN", { n: vertCols }), vMidX, Math.min(h - 4, oy + 14));
     }
     // 세로(왼쪽 바깥) 단수 눈금
     const fLayerPx = bH * scale;
@@ -2245,7 +2661,7 @@ function draw() {
       if (l === 1 || l % flStep === 0 || l === row.layers) {
         const ly = oy - (l - 0.5) * bH * scale + 3;
         ctx.fillStyle = isDark ? "#94A3B8" : "#64748B";
-        ctx.fillText(l === row.layers ? `${l}단` : String(l), ox - 6, ly);
+        ctx.fillText(l === row.layers ? t("layerN", { n: l }) : String(l), ox - 6, ly);
       }
     }
 
@@ -2261,7 +2677,7 @@ function draw() {
     ctx.textAlign = "center";
     const totalUsedW = cols * bW + vertCols * bH;
     const remMm = Math.max(0, cW - totalUsedW);
-    ctx.fillText(`눕힘 ${cols}줄${vertCols ? ` + 세움 ${vertCols}줄` : ""} · 좌우 여유 ${remMm}mm`, w / 2, oy - cH * scale - 8);
+    ctx.fillText(t("frontSummary", { flat: cols, vert: vertCols ? t("vertPartShort", { n: vertCols }) : "", rem: remMm }), w / 2, oy - cH * scale - 8);
     return;
   }
 
@@ -2483,7 +2899,7 @@ function draw() {
         const pt = proj((r + 0.5) * bL, xEdgeY, 0);
         const tx = Math.max(16, Math.min(w - 16, pt[0] + outVec[0] * 13));
         const ty = Math.max(36, Math.min(h - 8, pt[1] + outVec[1] * 13 + 3));
-        ctx.fillText(r === rowsData.length - 1 ? `${r + 1}열` : String(r + 1), tx, ty);
+        ctx.fillText(r === rowsData.length - 1 ? t("rowN", { n: r + 1 }) : String(r + 1), tx, ty);
       }
     });
   }
@@ -2504,7 +2920,7 @@ function draw() {
     ctx.font = "600 9.5px Pretendard, sans-serif";
     ctx.fillStyle = isDark ? "#93C5FD" : "#1D4ED8";
     ctx.textAlign = "center";
-    const lbl = vertCols > 0 ? `가로 ${cols}+${vertCols}줄` : `가로 ${cols}줄`;
+    const lbl = vertCols > 0 ? t("axisWidthVert", { cols, vert: vertCols }) : t("axisWidth", { n: cols });
     ctx.fillText(
       lbl,
       Math.max(28, Math.min(w - 28, midY[0] + outVec[0] * 14)),
@@ -2530,7 +2946,7 @@ function draw() {
         const pt = proj(zPillar.x, zPillar.y, (l - 0.5) * bH);
         const tx = Math.max(22, pt[0] - 8);
         const ty = Math.max(36, Math.min(h - 10, pt[1] + 3));
-        ctx.fillText(l === max3DLayers ? `${l}단` : String(l), tx, ty);
+        ctx.fillText(l === max3DLayers ? t("layerN", { n: l }) : String(l), tx, ty);
       }
     }
   }
@@ -2542,7 +2958,7 @@ function draw() {
   ctx.fillStyle = labelColor;
   ctx.textAlign = "center";
   ctx.fillText(frontName, Math.max(36, Math.min(w - 36, frontLbl[0])), Math.max(42, frontLbl[1] - 6));
-  ctx.fillText("입구(도어)", Math.max(36, Math.min(w - 36, doorLbl[0])), Math.max(42, doorLbl[1] - 6));
+  ctx.fillText(t("lblDoor"), Math.max(36, Math.min(w - 36, doorLbl[0])), Math.max(42, doorLbl[1] - 6));
 
   // 3D 숫자 배지: 좌상단 회전 각도 · 우상단 총 열/박스 수
   const yawDeg = Math.round(((rotAngle * 180 / Math.PI) % 360 + 540) % 360 - 180);
@@ -2571,8 +2987,8 @@ function draw() {
     ctx.textAlign = "left";
     ctx.fillText(text, bx + padX, by + 15);
   };
-  drawBadge(`좌우 ${yawDeg}° · 상하 ${pitchDeg}°`, 10, "left");
-  drawBadge(`${rowsData.length}열 · ${totalBoxes.toLocaleString()}박스`, w - 10, "right");
+  drawBadge(t("badgeAngle", { yaw: yawDeg, pitch: pitchDeg }), 10, "left");
+  drawBadge(t("badgeCount", { rows: rowsData.length, boxes: totalBoxes.toLocaleString() }), w - 10, "right");
 }
 
 // Drag to rotate 3D (horizontal & vertical)
@@ -2601,14 +3017,14 @@ function startEdit(p) {
   applyPreset(p);
   editingKey = p.key;
   $("presetName").value = p.name || "";
-  $("saveBtn").textContent = "수정 저장";
-  $("saveEditText").textContent = `‘${p.name || `${p.bL}×${p.bW}×${p.bH}`}’ 수정 중 · 저장을 누르면 덮어써요`;
+  $("saveBtn").textContent = t("btnSaveEdit");
+  $("saveEditText").textContent = t("editingText", { name: p.name || `${p.bL}×${p.bW}×${p.bH}` });
   $("saveEdit").hidden = false;
 }
 
 function resetEditing() {
   editingKey = null;
-  $("saveBtn").textContent = "저장";
+  $("saveBtn").textContent = t("btnSave");
   $("saveEdit").hidden = true;
   $("saveEditText").textContent = "";
 }
@@ -2620,7 +3036,7 @@ function renderSaved() {
   if (!presets.length) {
     const empty = document.createElement("div");
     empty.className = "empty-saved";
-    empty.textContent = "저장된 규격이 아직 없어요.";
+    empty.textContent = t("savedEmpty");
     list.appendChild(empty);
     return;
   }
@@ -2637,7 +3053,12 @@ function renderSaved() {
     const specEl = document.createElement("div");
     specEl.className = "saved-spec";
     const cont = CONTAINERS[p.contKey];
-    specEl.textContent = `${p.bL}×${p.bW}×${p.bH}mm · ${p.bKg}kg · ${cont ? cont.name : "직접 입력"} · 목표 ${Number(p.targetQty || 0).toLocaleString()}박스`;
+    specEl.textContent = t("savedSpec", {
+      dims: `${p.bL}×${p.bW}×${p.bH}`,
+      kg: p.bKg,
+      cont: cont ? contName(cont) : t("custom"),
+      target: Number(p.targetQty || 0).toLocaleString()
+    });
     meta.append(nameEl, specEl);
 
     const actions = document.createElement("div");
@@ -2646,19 +3067,19 @@ function renderSaved() {
     const applyBtn = document.createElement("button");
     applyBtn.type = "button";
     applyBtn.className = "btn-ghost apply";
-    applyBtn.textContent = "적용";
+    applyBtn.textContent = t("btnApply");
     applyBtn.onclick = () => applyPreset(p);
 
     const editBtn = document.createElement("button");
     editBtn.type = "button";
     editBtn.className = "btn-ghost";
-    editBtn.textContent = "수정";
+    editBtn.textContent = t("btnEdit");
     editBtn.onclick = () => startEdit(p);
 
     const delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className = "btn-ghost del";
-    delBtn.textContent = "삭제";
+    delBtn.textContent = t("btnDelete");
     delBtn.onclick = () => {
       localStorage.removeItem(k);
       if (editingKey === k) resetEditing();
@@ -2712,16 +3133,23 @@ $("saveBtn").addEventListener("click", () => {
   renderSaved();
 });
 
-recalc();
-renderSaved();
+document.querySelectorAll("#langToggle .lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const next = btn.dataset.lang;
+    try { localStorage.setItem(LANG_KEY, next); } catch {}
+    applyLang(next);
+  });
+});
+
+applyLang(lang);
 </script>
 
 <!-- [수익화 2] 하단 반응형 광고 / 쿠팡파트너스 제휴 영역 (외부 웹 호스팅 전용) -->
 <section class="card" style="text-align:center; padding:16px;" aria-label="광고 및 제휴 안내">
-  <div style="font-size:12px; color:var(--quiet); margin-bottom:6px;">
+  <div style="font-size:12px; color:var(--quiet); margin-bottom:6px;" data-i18n="adSlotNote">
     [외부 웹 배포용 광고 슬롯] AdSense 코드 또는 쿠팡파트너스 배너를 이 영역에 넣으세요.
   </div>
-  <div style="font-size:11px; color:var(--faint);">
+  <div style="font-size:11px; color:var(--faint);" data-i18n="adSlotLegal">
     ※ 쿠팡파트너스 링크 게시 시 필수 문구: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
   </div>
 </section>
