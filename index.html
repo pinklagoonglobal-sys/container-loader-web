@@ -1196,13 +1196,16 @@
   </div>
 </div>
 
-<!-- [수익화 2] 하단 반응형 광고 / 쿠팡파트너스 제휴 영역 (외부 웹 호스팅 전용) -->
-<section class="card" style="text-align:center; padding:16px;" aria-label="광고 및 제휴 안내" data-i18n-aria="adSlotAria">
-  <div style="font-size:12px; color:var(--quiet); margin-bottom:6px;" data-i18n="adSlotNote">
-    [외부 웹 배포용 광고 슬롯] AdSense 코드 또는 쿠팡파트너스 배너를 이 영역에 넣으세요.
-  </div>
-  <div style="font-size:11px; color:var(--faint);" data-i18n="adSlotLegal">
-    ※ 쿠팡파트너스 링크 게시 시 필수 문구: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+<!-- [수익화 2] 하단 쿠팡파트너스 다이나믹 배너 (외부 웹 호스팅 전용) -->
+<section class="card" style="padding:16px;" aria-label="광고 및 제휴 안내">
+  <div style="overflow-x:auto; max-width:100%;">
+<div style="text-align:center; margin:24px 0;">
+  <script src="https://ads-partners.coupang.com/g.js"></script>
+  <script>
+    new PartnersCoupang.G({"id":1070727,"template":"carousel","trackingCode":"AF5391125","width":"680","height":"140","tsource":""});
+  </script>
+  <p style="font-size:12px; color:#777; margin-top:8px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</div>
   </div>
 </section>
 
@@ -1421,9 +1424,6 @@ const STR = {
     contSheetTitle: "컨테이너 · 화물차 규격",
     contSearchPh: "이름·치수 검색 (예: 45ft, 2440)",
     contSheetNote: "선사·제작사·차종에 따라 치수와 최대 적재 중량이 조금씩 달라요. 실제 배정받은 컨테이너는 도어 표기를 확인하세요.",
-    adSlotNote: "[외부 웹 배포용 광고 슬롯] AdSense 코드 또는 쿠팡파트너스 배너를 이 영역에 넣으세요.",
-    adSlotAria: "광고 및 제휴 안내",
-    adSlotLegal: "※ 쿠팡파트너스 링크 게시 시 필수 문구: \"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\"",
     sizeSmall: "소형",
     sizeMedium: "중형",
     sizeLarge: "대형",
@@ -1572,9 +1572,6 @@ const STR = {
     contSheetTitle: "Container & Truck Presets",
     contSearchPh: "Search name or size (e.g. 45ft, 2440)",
     contSheetNote: "Dimensions and max payload vary slightly by carrier, manufacturer, and truck model. Always check the door plate on the container assigned to you.",
-    adSlotNote: "[External web ad slot] Place your AdSense code or Coupang Partners banner in this area.",
-    adSlotAria: "Advertising & affiliate notice",
-    adSlotLegal: "※ Required wording for Coupang Partners links: \"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\"",
     sizeSmall: "Small",
     sizeMedium: "Medium",
     sizeLarge: "Large",
