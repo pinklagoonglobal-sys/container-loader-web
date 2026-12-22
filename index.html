@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="20ft·40ft 냉동/드라이 컨테이너와 국내 화물차 적재량을 박스 규격별로 계산하고 3D·측면·단면 도면으로 바로 확인하는 무료 적재 계산기.">
+<meta property="og:title" content="컨테이너 적재 계산기 — 3D 도면·대표 박스 100종">
+<meta property="og:description" content="컨테이너 16종·대표 박스 100종 내장, 상하좌우 3D 회전과 계단식 배치 자동 계산.">
+<meta property="og:type" content="website">
+<!-- [수익화 1] Google AdSense 승인 후 아래 주석을 해제하고 본인 ca-pub ID를 입력하세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<title>컨테이너 적재 계산기</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #5F656E;
+    --faint: #8A9099;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --blue: #2563EB;
+    --blue-soft: #EFF6FF;
+    --teal: #0F766E;
+    --teal-soft: #F0FDFA;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --red: #DC2626;
+    --red-soft: #FEF2F2;
+    --green: #15803D;
+    --r-card: 20px;
+    --r-in: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --blue: #60A5FA;
+      --blue-soft: rgb(59 130 246 / .16);
+      --teal: #2DD4BF;
+      --teal-soft: rgb(45 212 191 / .14);
+      --amber: #FBBF24;
+      --amber-soft: rgb(251 191 36 / .14);
+      --red: #F87171;
+      --red-soft: rgb(248 113 113 / .16);
+      --green: #4ADE80;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+    display: grid;
+    gap: 14px;
+  }
+  header {
+    padding: 4px 4px 2px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .sub {
+    margin-top: 4px;
+    font-size: 13.5px;
+    color: var(--quiet);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 860px) {
+    .grid {
+      grid-template-columns: 360px minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .col {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--r-card);
+    padding: 18px;
+    min-width: 0;
+  }
+  .sec-title {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chip {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  .field.full { grid-column: 1 / -1; }
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  input[type="number"], input[type="text"], input[type="search"] {
+    appearance: none;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: none;
+    border-radius: var(--r-in);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  input::placeholder { color: var(--faint); font-weight: 400; }
+  input:focus {
+    outline: 2px solid var(--key);
+    outline-offset: -2px;
+  }
+  .field-hint {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .toggle-label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .toggle-desc {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .switch {
+    position: relative;
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .switch input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border-radius: 999px;
+    background: var(--faint);
+    opacity: .45;
+    cursor: pointer;
+    transition: background 150ms ease-out, opacity 150ms ease-out;
+  }
+  .switch input:checked {
+    background: var(--key);
+    opacity: 1;
+  }
+  .switch input::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--on-key);
+    transition: transform 150ms ease-out;
+  }
+  .switch input:checked::after {
+    transform: translateX(20px);
+  }
+
+  /* Results KPI */
+  .hero-kpi {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .hero-num {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .hero-unit {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-left: 3px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .status-pill.ok { background: var(--blue-soft); color: var(--blue); }
+  .status-pill.warn { background: var(--red-soft); color: var(--red); }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--fill);
+    border-radius: var(--r-in);
+    padding: 11px 12px;
+    min-width: 0;
+  }
+  .k-label { font-size: 12px; color: var(--quiet); }
+  .k-val {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .k-sub {
+    font-size: 11.5px;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+
+  /* Canvas */
+  .canvas-wrap {
+    background: var(--fill);
+    border-radius: var(--r-in);
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 300px;
+    touch-action: none;
+    cursor: grab;
+  }
+  canvas:active { cursor: grabbing; }
+  .view-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px 10px;
+    flex-wrap: wrap;
+  }
+  .view-hint {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .view-btns {
+    display: flex;
+    gap: 6px;
+  }
+  .btn-seg {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .btn-seg:active { transform: scale(.97); }
+  .btn-seg.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .notice {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: var(--r-in);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .notice.info { background: var(--blue-soft); color: var(--blue); }
+  .notice.danger { background: var(--red-soft); color: var(--red); }
+
+  .plan-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .plan-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--r-in);
+    background: var(--fill);
+  }
+  .plan-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .plan-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .plan-main { font-size: 14px; font-weight: 700; }
+  .plan-desc { font-size: 12px; color: var(--quiet); margin-top: 1px; }
+  .plan-qty { font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+
+  .save-row {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-primary {
+    appearance: none;
+    border: none;
+    background: var(--key);
+    color: var(--on-key);
+    border-radius: var(--r-in);
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .btn-primary:active { transform: scale(.97); }
+  .saved-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .saved-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px 8px 12px;
+    border-radius: var(--r-in);
+    background: var(--fill);
+  }
+  .saved-meta {
+    min-width: 0;
+    flex: 1;
+  }
+  .saved-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .saved-spec {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .saved-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .btn-ghost {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .btn-ghost.apply { color: var(--text); }
+  .btn-ghost.del { color: var(--red); }
+  .btn-ghost:active { transform: scale(.97); }
+  .empty-saved {
+    font-size: 13px;
+    color: var(--quiet);
+    padding: 4px 2px 0;
+  }
+  .sec-hint {
+    margin: -6px 0 12px;
+    font-size: 12.5px;
+    color: var(--quiet);
+  }
+  .picker-btn {
+    appearance: none;
+    border: none;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--r-in);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .picker-btn:active { transform: scale(.97); }
+  .picker-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .picker-btn-note {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--quiet);
+    flex-shrink: 0;
+  }
+  .picker-btn.active .picker-btn-note {
+    color: inherit;
+    opacity: .8;
+  }
+  .pick-hint {
+    margin: -8px 2px 12px;
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .save-edit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .save-edit[hidden] { display: none; }
+  .save-edit-text {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--quiet);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Sheets (in-page picker modals) */
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgb(0 0 0 / .45);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .scrim[hidden] { display: none; }
+  .sheet {
+    background: var(--card);
+    color: var(--text);
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    max-height: 88dvh;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-radius: var(--r-card) var(--r-card) 0 0;
+    padding: 14px 14px calc(12px + env(safe-area-inset-bottom));
+    box-shadow: 0 8px 28px rgb(0 0 0 / .14);
+  }
+  @media (min-width: 640px) {
+    .scrim {
+      align-items: center;
+      padding: 24px;
+    }
+    .sheet {
+      border-radius: var(--r-card);
+      padding: 18px 18px 16px;
+    }
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .sheet-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .sheet-close {
+    flex-shrink: 0;
+    color: var(--quiet);
+  }
+  .sheet-search { margin-bottom: 10px; }
+  .sheet-chips { margin-bottom: 8px; }
+  .sheet-count {
+    font-size: 12px;
+    color: var(--quiet);
+    padding: 0 2px 8px;
+  }
+  .sheet-notice {
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--fill);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+  .sheet-notice[hidden] { display: none; }
+  .sheet-list {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding-bottom: 2px;
+  }
+  .sheet-group-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    padding: 6px 2px 0;
+  }
+  .sheet-group-label:first-child { padding-top: 0; }
+  .sheet-empty {
+    font-size: 13px;
+    color: var(--quiet);
+    text-align: center;
+    padding: 18px 4px;
+    line-height: 1.5;
+  }
+  .sheet-note {
+    font-size: 11.5px;
+    color: var(--quiet);
+    line-height: 1.45;
+    padding: 10px 2px 0;
+  }
+  .list-item {
+    appearance: none;
+    border: none;
+    width: 100%;
+    min-height: 52px;
+    padding: 9px 12px;
+    border-radius: var(--r-in);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .list-item:active { transform: scale(.97); }
+  .saved-item {
+    cursor: default;
+    padding: 6px 6px 6px 12px;
+  }
+  .saved-item:active { transform: none; }
+  .li-main {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    padding: 4px 0;
+    margin: 0;
+    text-align: left;
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+    transform-origin: left center;
+  }
+  .li-main:active { transform: scale(.98); }
+  .li-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .li-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .li-spec {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.35;
+  }
+  .li-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    flex-shrink: 0;
+  }
+  .badge-mine,
+  .badge-cur {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+  .badge-mine {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .badge-cur {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .li-del {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--red);
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 8px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 120ms ease-out, background 120ms ease-out;
+  }
+  .li-del:active { transform: scale(.97); }
+  .li-del.armed { background: var(--red-soft); }
+
+  /* Refined rhythm & type scale */
+  .wrap {
+    padding: 18px 14px calc(36px + env(safe-area-inset-bottom));
+    gap: 16px;
+  }
+  header { padding: 6px 4px 2px; }
+  h1 {
+    font-size: 23px;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .sub {
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .grid, .col { gap: 16px; }
+  .card { padding: 20px 18px; }
+  .sec-title {
+    margin-bottom: 14px;
+    letter-spacing: -0.015em;
+  }
+  .chip, .btn-seg, .btn-primary, .btn-ghost, .btn-fill, .picker-btn {
+    transition: transform 160ms ease-out, background 160ms ease-out, color 160ms ease-out, opacity 160ms ease-out;
+  }
+  input[type="number"], input[type="text"], input[type="search"] {
+    transition: background 160ms ease-out;
+  }
+  canvas { height: 320px; }
+
+  /* Hero result (dark surface) */
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgb(96 165 250 / .14), transparent 58%),
+      linear-gradient(135deg, #111827 0%, #1E293B 100%);
+    color: #F8FAFC;
+  }
+  .hero-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: rgb(255 255 255 / .72);
+  }
+  .hero-card .status-pill {
+    background: rgb(255 255 255 / .12);
+    color: rgb(255 255 255 / .88);
+    padding: 5px 11px;
+  }
+  .hero-card .status-pill.ok {
+    background: rgb(52 211 153 / .16);
+    color: #6EE7B7;
+  }
+  .hero-card .status-pill.warn {
+    background: rgb(248 113 113 / .18);
+    color: #FCA5A5;
+  }
+  .hero-card .hero-num {
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    color: #FFFFFF;
+  }
+  .hero-card .hero-unit {
+    font-size: 18px;
+    font-weight: 600;
+    color: rgb(255 255 255 / .7);
+    margin-left: 5px;
+    letter-spacing: 0;
+  }
+  .hero-sub {
+    margin-top: 7px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: rgb(255 255 255 / .68);
+  }
+  .hero-gauge {
+    height: 8px;
+    margin-top: 16px;
+    background: rgb(255 255 255 / .14);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .hero-gauge-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #60A5FA 0%, #34D399 100%);
+    transition: width 260ms ease-out;
+  }
+  .hero-gauge-fill.over {
+    background: linear-gradient(90deg, #FBBF24 0%, #F87171 100%);
+  }
+  .hero-gauge-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 7px;
+    font-size: 12px;
+    color: rgb(255 255 255 / .68);
+  }
+  .hero-gauge-meta b {
+    margin-left: 2px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .hero-stat {
+    background: rgb(255 255 255 / .08);
+    border-radius: var(--r-in);
+    padding: 11px 12px;
+    min-width: 0;
+  }
+  .hs-label {
+    font-size: 12px;
+    color: rgb(255 255 255 / .66);
+  }
+  .hs-val {
+    margin-top: 2px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+  }
+  .hs-sub {
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: rgb(255 255 255 / .6);
+  }
+
+  /* Disclaimer */
+  .disclaimer-card { padding: 20px 18px; }
+  .disc-summary {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .disc-details { margin-top: 10px; }
+  .disc-details summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--r-in);
+    background: var(--fill);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 160ms ease-out;
+  }
+  .disc-details summary::-webkit-details-marker { display: none; }
+  .disc-details summary::after {
+    content: "+";
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--quiet);
+    transition: transform 160ms ease-out;
+  }
+  .disc-details[open] summary::after { transform: rotate(45deg); }
+  .disc-details summary:active { transform: scale(.99); }
+  .disc-list {
+    margin: 12px 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 12px;
+  }
+  .disc-list li {
+    font-size: 13px;
+    line-height: 1.62;
+    color: var(--quiet);
+  }
+  .disc-list strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .disc-list p { margin: 0; }
+
+  /* Sheet motion */
+  .scrim:not([hidden]) { animation: scrim-in 160ms ease-out; }
+  .scrim:not([hidden]) .sheet { animation: sheet-in 160ms ease-out; }
+  @keyframes scrim-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes sheet-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scrim:not([hidden]),
+    .scrim:not([hidden]) .sheet { animation: none; }
+    .hero-gauge-fill,
+    .disc-details summary::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>컨테이너 적재 계산기</h1>
+    <div class="sub">컨테이너·박스 규격을 넣으면 최대 적재량과 계단식 배치를 계산해요</div>
+  </header>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card">
+        <h2 class="sec-title">컨테이너 규격 (내경)</h2>
+        <div class="chips" id="contChips">
+          <button type="button" class="chip active" data-c="40hc_rf">40ft HC 냉동</button>
+          <button type="button" class="chip" data-c="40std_rf">40ft 냉동</button>
+          <button type="button" class="chip" data-c="20std_rf">20ft 냉동</button>
+          <button type="button" class="chip" data-c="40hc_dry">40ft HC 드라이</button>
+          <button type="button" class="chip" data-c="20std_dry">20ft 드라이</button>
+          <button type="button" class="chip" data-c="custom">직접 입력</button>
+        </div>
+        <button type="button" class="picker-btn" id="contFullBtn">
+          <span>전체 규격 보기 · 16종</span>
+          <span class="picker-btn-note">해상 · 화물차</span>
+        </button>
+        <div class="pick-hint" id="contPickHint" hidden></div>
+        <div class="fields">
+          <div class="field"><label for="cL">길이 · 앞뒤 (mm)</label><input type="number" id="cL" value="11585" inputmode="numeric"></div>
+          <div class="field"><label for="cW">폭 · 좌우 (mm)</label><input type="number" id="cW" value="2290" inputmode="numeric"></div>
+          <div class="field"><label for="cH">내부 높이 (mm)</label><input type="number" id="cH" value="2554" inputmode="numeric"></div>
+          <div class="field"><label for="cMaxW">최대 허용 중량 (kg)</label><input type="number" id="cMaxW" value="29000" inputmode="numeric"></div>
+          <div class="field full">
+            <label for="headroom">상단 여유 높이 · 적재 한계선 (mm)</label>
+            <input type="number" id="headroom" value="150" inputmode="numeric" min="0">
+            <div class="field-hint" id="effHint">냉기 순환 공간 등을 뺀 실제 적재 가능 높이: 2,404mm</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="sec-title">박스 규격과 목표 수량</h2>
+        <div class="chips" id="boxChips">
+          <button type="button" class="chip active" data-b="export_std">수출 표준 (500×400×300)</button>
+          <button type="button" class="chip" data-b="fish7">7kg 어상자 (545×350×154)</button>
+          <button type="button" class="chip" data-b="post5">우체국 5호 (480×380×340)</button>
+          <button type="button" class="chip" data-b="custom">직접 입력</button>
+        </div>
+        <button type="button" class="picker-btn" id="boxPickBtn">
+          <span>대표 규격 100종에서 찾기</span>
+          <span class="picker-btn-note">내 저장 포함</span>
+        </button>
+        <div class="pick-hint" id="boxPickHint" hidden></div>
+        <div class="fields">
+          <div class="field"><label for="bL">길이 · 앞뒤 (mm)</label><input type="number" id="bL" value="500" inputmode="numeric"></div>
+          <div class="field"><label for="bW">폭 · 좌우 (mm)</label><input type="number" id="bW" value="400" inputmode="numeric"></div>
+          <div class="field"><label for="bH">높이 · 위아래 (mm)</label><input type="number" id="bH" value="300" inputmode="numeric"></div>
+          <div class="field"><label for="bKg">박스당 무게 (kg)</label><input type="number" id="bKg" value="12" step="0.5" inputmode="decimal"></div>
+          <div class="field full"><label for="targetQty">목표 적재 수량 (박스)</label><input type="number" id="targetQty" value="800" inputmode="numeric"></div>
+        </div>
+        <label class="toggle-row" for="useVert">
+          <span class="toggle-text">
+            <span class="toggle-label">남은 폭에 세워 채우기</span>
+            <span class="toggle-desc">눕혀 쌓고 남은 옆 공간에 박스를 세워 넣어요</span>
+          </span>
+          <span class="switch"><input type="checkbox" id="useVert" checked></span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2 class="sec-title">자주 쓰는 규격 저장</h2>
+        <div class="sec-hint">지금 입력한 컨테이너·박스 규격과 목표 수량을 통째로 저장해요. ‘대표 규격 100종에서 찾기’의 ‘내 저장’에서도 검색돼요.</div>
+        <div class="save-row">
+          <input type="text" id="presetName" placeholder="예: 40ft 냉동 · 표준 800박스" maxlength="40">
+          <button type="button" class="btn-primary" id="saveBtn">저장</button>
+        </div>
+        <div class="save-edit" id="saveEdit" hidden>
+          <span class="save-edit-text" id="saveEditText"></span>
+          <button type="button" class="btn-ghost" id="saveCancel">취소</button>
+        </div>
+        <div class="saved-list" id="savedList"></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card hero-card" aria-labelledby="resultTitle">
+        <div class="hero-head">
+          <h2 class="hero-title" id="resultTitle">계산 결과</h2>
+          <span class="status-pill ok" id="kStatus">적재 가능</span>
+        </div>
+        <div class="hero-main">
+          <span class="hero-num" id="kMax">-</span><span class="hero-unit">박스</span>
+          <div class="hero-sub" id="kMaxSub">-</div>
+        </div>
+        <div class="hero-gauge" id="kRateWrap" role="progressbar" aria-label="목표 대비 적재율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="hero-gauge-fill" id="kRateFill"></div>
+        </div>
+        <div class="hero-gauge-meta">
+          <span>적재율 <b id="kRate">-</b></span>
+          <span id="kRateSub">-</span>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hs-label">적재 열 수</div>
+            <div class="hs-val" id="kRows">-</div>
+            <div class="hs-sub" id="kRowsSub">-</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hs-label">예상 총 무게</div>
+            <div class="hs-val" id="kWeight">-</div>
+            <div class="hs-sub" id="kWeightSub">-</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="sec-title">배치 도면</h2>
+        <div class="canvas-wrap">
+          <canvas id="view3d"></canvas>
+          <div class="view-bar">
+            <span class="view-hint" id="viewHint">드래그해 상하좌우 회전 · 빨간 점선은 적재 한계선</span>
+            <div class="view-btns">
+              <button type="button" class="btn-seg active" data-v="iso">3D</button>
+              <button type="button" class="btn-seg" data-v="side">측면</button>
+              <button type="button" class="btn-seg" data-v="front">단면</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="planAlert"></div>
+        <div class="plan-list" id="planList"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card disclaimer-card" aria-labelledby="noticeTitle">
+    <h2 class="sec-title" id="noticeTitle">사용 전 주의사항 및 책임 안내</h2>
+    <p class="disc-summary">본 계산 결과는 이론적 참고값입니다. 실제 선적 전 도어 크기·중량 편중·적재 한계선을 반드시 실측 확인해 주세요.</p>
+    <details class="disc-details">
+      <summary>주의사항 4가지 자세히 보기</summary>
+      <ol class="disc-list">
+        <li>
+          <strong>이론값과 실제 적재량의 차이 (오적재 가능성)</strong>
+          <p>박스 테이핑·배부름(팽창)·포장 오차, 컨테이너 내부 요철·냉동기 증발기 돌출·문틀(Door opening) 크기, 바닥 T-바 구조, 작업자 손공간·완충재 등으로 실제 적재 수량이 계산값보다 적을 수 있습니다.</p>
+        </li>
+        <li>
+          <strong>하중·균형·안전 확인 필수</strong>
+          <p>계산기는 균일한 직육면체 기준의 단순 배치만 계산합니다. 하단 박스 압축 강도(파손 위험), 앞뒤·좌우 중량 편중(축중), 고정바(쇼링바)·에어백·라싱 등 고박 작업, 냉동 컨테이너 상단·하단 냉기 순환 공간(레드라인) 준수는 현장에서 별도로 검증해야 합니다.</p>
+        </li>
+        <li>
+          <strong>규격 프리셋의 한계</strong>
+          <p>내장된 컨테이너·화물차·대표 박스 100종 치수는 일반적인 표준 참고값이며, 선사·장비 연식·차량·제조사에 따라 실제 내경과 허용 중량이 다릅니다.</p>
+        </li>
+        <li>
+          <strong>면책(책임 범위)</strong>
+          <p>본 앱은 사전 적재 계획 수립을 돕는 참고용 도구로, 정확성·완전성을 보증하지 않습니다. 계산 결과를 근거로 실제 선적·운송을 진행하며 발생하는 오적재, 미적재, 화물 파손, 온도 불량, 중량 초과, 운송·통관 지연 및 추가 비용 등 직·간접적 손해에 대해 개발자 및 제공자는 책임을 지지 않습니다.</p>
+        </li>
+      </ol>
+    </details>
+  </section>
+</div>
+
+<div class="scrim" id="boxSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="boxSheetTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="boxSheetTitle">대표 규격 100종에서 찾기</h2>
+      <button type="button" class="btn-ghost sheet-close" id="boxSheetClose">닫기</button>
+    </div>
+    <input type="search" id="boxSearch" class="sheet-search" placeholder="이름·치수 검색 (예: 400×300, 7kg, 우체국)" autocomplete="off" enterkeyhint="search">
+    <div class="chips sheet-chips" id="boxFilters">
+      <button type="button" class="chip active" data-f="all">전체</button>
+      <button type="button" class="chip" data-f="mine">내 저장</button>
+      <button type="button" class="chip" data-f="small">소형</button>
+      <button type="button" class="chip" data-f="medium">중형</button>
+      <button type="button" class="chip" data-f="large">대형</button>
+      <button type="button" class="chip" data-f="pallet">팔레트</button>
+    </div>
+    <div class="sheet-count" id="boxCount"></div>
+    <div class="sheet-notice" id="boxNotice" role="status" hidden></div>
+    <div class="sheet-list" id="boxList"></div>
+  </div>
+</div>
+
+<div class="scrim" id="contSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="contSheetTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="contSheetTitle">컨테이너 · 화물차 규격</h2>
+      <button type="button" class="btn-ghost sheet-close" id="contSheetClose">닫기</button>
+    </div>
+    <input type="search" id="contSearch" class="sheet-search" placeholder="이름·치수 검색 (예: 45ft, 2440)" autocomplete="off" enterkeyhint="search">
+    <div class="sheet-count" id="contCount"></div>
+    <div class="sheet-list" id="contList"></div>
+    <div class="sheet-note">선사·제작사·차종에 따라 치수와 최대 적재 중량이 조금씩 달라요. 실제 배정받은 컨테이너는 도어 표기를 확인하세요.</div>
+  </div>
+</div>
+
+<script>
+const CONTAINER_GROUPS = [
+  { key: "dry", label: "해상 드라이" },
+  { key: "reefer", label: "해상 냉동 · 상단 여유 150mm" },
+  { key: "pw", label: "팔레트 와이드" },
+  { key: "truck", label: "국내 화물차 (참고 · 여유 0mm)" }
+];
+const CONTAINERS = {
+  "20std_dry": { name: "20ft 드라이", group: "dry", L: 5898, W: 2352, H: 2393, maxW: 28200, headroom: 0, isReefer: false },
+  "40std_dry": { name: "40ft 드라이", group: "dry", L: 12032, W: 2352, H: 2393, maxW: 26780, headroom: 0, isReefer: false },
+  "40hc_dry":  { name: "40ft HC 드라이", group: "dry", L: 12032, W: 2352, H: 2698, maxW: 28620, headroom: 0, isReefer: false },
+  "45hc_dry":  { name: "45ft HC 드라이", group: "dry", L: 13556, W: 2352, H: 2698, maxW: 27780, headroom: 0, isReefer: false },
+  "40ot_dry":  { name: "40ft 오픈탑", group: "dry", L: 12032, W: 2352, H: 2348, maxW: 26600, headroom: 0, isReefer: false },
+  "20std_rf":  { name: "20ft 냉동", group: "reefer", L: 5450, W: 2290, H: 2260, maxW: 24000, headroom: 150, isReefer: true },
+  "40std_rf":  { name: "40ft 냉동", group: "reefer", L: 11585, W: 2290, H: 2260, maxW: 28500, headroom: 150, isReefer: true },
+  "40hc_rf":   { name: "40ft HC 냉동", group: "reefer", L: 11585, W: 2290, H: 2554, maxW: 29000, headroom: 150, isReefer: true },
+  "40hc_pw":   { name: "40ft HC PW", group: "pw", L: 12032, W: 2440, H: 2698, maxW: 28580, headroom: 0, isReefer: false },
+  "45hc_pw":   { name: "45ft HC PW", group: "pw", L: 13556, W: 2440, H: 2698, maxW: 29200, headroom: 0, isReefer: false },
+  "truck_1t_low":  { name: "1톤 탑차(저상)", group: "truck", L: 2830, W: 1670, H: 1270, maxW: 1000, headroom: 0, isReefer: false },
+  "truck_1t_high": { name: "1톤 탑차(하이)", group: "truck", L: 2830, W: 1670, H: 1800, maxW: 1000, headroom: 0, isReefer: false },
+  "truck_2_5t":    { name: "2.5톤 탑차", group: "truck", L: 4330, W: 1960, H: 2000, maxW: 2500, headroom: 0, isReefer: false },
+  "truck_3_5t":    { name: "3.5톤 윙바디", group: "truck", L: 5000, W: 2130, H: 2000, maxW: 3500, headroom: 0, isReefer: false },
+  "truck_5t":      { name: "5톤 축 윙바디(7.4m)", group: "truck", L: 7400, W: 2350, H: 2400, maxW: 5000, headroom: 0, isReefer: false },
+  "truck_11t":     { name: "11톤 윙바디(9.6m)", group: "truck", L: 9600, W: 2400, H: 2500, maxW: 11000, headroom: 0, isReefer: false }
+};
+const CONT_CHIP_KEYS = ["40hc_rf", "40std_rf", "20std_rf", "40hc_dry", "20std_dry"];
+const BOXES = {
+  "export_std": { L: 500, W: 400, H: 300, kg: 12 },
+  "fish7":      { L: 545, W: 350, H: 154, kg: 7 },
+  "post5":      { L: 480, W: 380, H: 340, kg: 10 }
+};
+const SIZE_LABELS = { small: "소형", medium: "중형", large: "대형", pallet: "팔레트" };
+
+// 대표 박스/화물 규격 100종 (기본 프리셋 · 읽기 전용)
+const BOX_CATALOG = [
+  { id: "post-1", name: "우체국 1호", L: 220, W: 190, H: 90, kg: 2, size: "small" },
+  { id: "post-2", name: "우체국 2호", L: 270, W: 180, H: 150, kg: 3, size: "small" },
+  { id: "post-2-1", name: "우체국 2호-1", L: 350, W: 250, H: 100, kg: 3, size: "small" },
+  { id: "post-3", name: "우체국 3호", L: 340, W: 250, H: 210, kg: 5, size: "small" },
+  { id: "post-4", name: "우체국 4호", L: 410, W: 310, H: 280, kg: 8, size: "medium" },
+  { id: "post-5", name: "우체국 5호", L: 480, W: 380, H: 340, kg: 10, size: "medium" },
+  { id: "post-5-1", name: "우체국 5호-1", L: 480, W: 380, H: 210, kg: 8, size: "medium" },
+  { id: "post-6", name: "우체국 6호", L: 520, W: 480, H: 400, kg: 15, size: "medium" },
+  { id: "ems-m", name: "우체국 EMS M 박스", L: 380, W: 300, H: 250, kg: 8, size: "small" },
+  { id: "a4-doc", name: "A4 서류 박스", L: 320, W: 240, H: 80, kg: 2, size: "small" },
+  { id: "parcel-clothes", name: "택배 의류 박스", L: 350, W: 280, H: 150, kg: 4, size: "small" },
+  { id: "parcel-shoes", name: "택배 신발 박스", L: 330, W: 220, H: 130, kg: 2.5, size: "small" },
+  { id: "t11-550-550-300", name: "T11 모듈 550×550×300 카톤", L: 550, W: 550, H: 300, kg: 8, size: "medium" },
+  { id: "t11-550-550-400", name: "T11 모듈 550×550×400 카톤", L: 550, W: 550, H: 400, kg: 10, size: "large" },
+  { id: "t11-550-550-600", name: "T11 모듈 550×550×600 카톤", L: 550, W: 550, H: 600, kg: 15, size: "large" },
+  { id: "t11-550-366-300", name: "T11 모듈 550×366×300 카톤", L: 550, W: 366, H: 300, kg: 6, size: "medium" },
+  { id: "t11-550-366-400", name: "T11 모듈 550×366×400 카톤", L: 550, W: 366, H: 400, kg: 8, size: "medium" },
+  { id: "t11-366-366-300", name: "T11 모듈 366×366×300 카톤", L: 366, W: 366, H: 300, kg: 4, size: "medium" },
+  { id: "t11-366-366-450", name: "T11 모듈 366×366×450 카톤", L: 366, W: 366, H: 450, kg: 6, size: "medium" },
+  { id: "t11-1100-550-300", name: "T11 모듈 1100×550×300 카톤", L: 1100, W: 550, H: 300, kg: 12, size: "large" },
+  { id: "t11-1100-550-450", name: "T11 모듈 1100×550×450 카톤", L: 1100, W: 550, H: 450, kg: 16, size: "large" },
+  { id: "t11-1100-366-400", name: "T11 모듈 1100×366×400 카톤", L: 1100, W: 366, H: 400, kg: 12, size: "large" },
+  { id: "p1210-600-500-275", name: "1200×1000 모듈 600×500×275 카톤", L: 600, W: 500, H: 275, kg: 8, size: "medium" },
+  { id: "p1210-600-500-350", name: "1200×1000 모듈 600×500×350 카톤", L: 600, W: 500, H: 350, kg: 10, size: "large" },
+  { id: "p1210-600-500-600", name: "1200×1000 모듈 600×500×600 카톤", L: 600, W: 500, H: 600, kg: 16, size: "large" },
+  { id: "p1210-600-400-300", name: "1200×1000 모듈 600×400×300 카톤", L: 600, W: 400, H: 300, kg: 7, size: "medium" },
+  { id: "p1210-600-400-350", name: "1200×1000 모듈 600×400×350 카톤", L: 600, W: 400, H: 350, kg: 8, size: "medium" },
+  { id: "p1210-600-400-500", name: "1200×1000 모듈 600×400×500 카톤", L: 600, W: 400, H: 500, kg: 12, size: "large" },
+  { id: "p1210-500-500-300", name: "1200×1000 모듈 500×500×300 카톤", L: 500, W: 500, H: 300, kg: 7, size: "medium" },
+  { id: "p1210-500-500-450", name: "1200×1000 모듈 500×500×450 카톤", L: 500, W: 500, H: 450, kg: 10, size: "large" },
+  { id: "p1210-400-400-300", name: "1200×1000 모듈 400×400×300 카톤", L: 400, W: 400, H: 300, kg: 5, size: "medium" },
+  { id: "p1210-400-300-275", name: "1200×1000 모듈 400×300×275 카톤", L: 400, W: 300, H: 275, kg: 4, size: "medium" },
+  { id: "p1208-600-400-275", name: "1200×800 모듈 600×400×275 카톤", L: 600, W: 400, H: 275, kg: 6, size: "medium" },
+  { id: "p1208-600-400-400", name: "1200×800 모듈 600×400×400 카톤", L: 600, W: 400, H: 400, kg: 9, size: "medium" },
+  { id: "p1208-600-400-450", name: "1200×800 모듈 600×400×450 카톤", L: 600, W: 400, H: 450, kg: 10, size: "large" },
+  { id: "p1208-400-300-300", name: "1200×800 모듈 400×300×300 카톤", L: 400, W: 300, H: 300, kg: 4, size: "medium" },
+  { id: "p1208-400-300-350", name: "1200×800 모듈 400×300×350 카톤", L: 400, W: 300, H: 350, kg: 5, size: "medium" },
+  { id: "p1208-400-200-300", name: "1200×800 모듈 400×200×300 카톤", L: 400, W: 200, H: 300, kg: 3, size: "small" },
+  { id: "p1208-600-300-450", name: "1200×800 모듈 600×300×450 카톤", L: 600, W: 300, H: 450, kg: 6, size: "medium" },
+  { id: "p1208-400-200-450", name: "1200×800 모듈 400×200×450 카톤", L: 400, W: 200, H: 450, kg: 4, size: "medium" },
+  { id: "carton-200-150-100", name: "이커머스 소형 카톤 200×150×100", L: 200, W: 150, H: 100, kg: 1, size: "small" },
+  { id: "carton-240-180-120", name: "이커머스 소형 카톤 240×180×120", L: 240, W: 180, H: 120, kg: 1.5, size: "small" },
+  { id: "carton-250-200-150", name: "이커머스 카톤 250×200×150", L: 250, W: 200, H: 150, kg: 2, size: "small" },
+  { id: "carton-280-220-160", name: "이커머스 카톤 280×220×160", L: 280, W: 220, H: 160, kg: 2, size: "small" },
+  { id: "carton-300-220-180", name: "생활잡화 카톤 300×220×180", L: 300, W: 220, H: 180, kg: 3, size: "small" },
+  { id: "carton-300-250-200", name: "생활잡화 카톤 300×250×200", L: 300, W: 250, H: 200, kg: 3, size: "small" },
+  { id: "carton-320-240-200", name: "생활잡화 카톤 320×240×200", L: 320, W: 240, H: 200, kg: 3, size: "small" },
+  { id: "carton-350-250-200", name: "생활잡화 카톤 350×250×200", L: 350, W: 250, H: 200, kg: 4, size: "small" },
+  { id: "carton-350-280-200", name: "생활잡화 카톤 350×280×200", L: 350, W: 280, H: 200, kg: 4, size: "small" },
+  { id: "carton-380-280-220", name: "물류 카톤 380×280×220", L: 380, W: 280, H: 220, kg: 5, size: "small" },
+  { id: "carton-400-300-180", name: "물류 카톤 400×300×180", L: 400, W: 300, H: 180, kg: 5, size: "small" },
+  { id: "carton-400-300-250", name: "물류 카톤 400×300×250", L: 400, W: 300, H: 250, kg: 6, size: "medium" },
+  { id: "carton-420-320-250", name: "물류 카톤 420×320×250", L: 420, W: 320, H: 250, kg: 6, size: "medium" },
+  { id: "carton-450-300-250", name: "물류 카톤 450×300×250", L: 450, W: 300, H: 250, kg: 6, size: "medium" },
+  { id: "carton-450-350-250", name: "물류 카톤 450×350×250", L: 450, W: 350, H: 250, kg: 7, size: "medium" },
+  { id: "carton-500-350-300", name: "물류 카톤 500×350×300", L: 500, W: 350, H: 300, kg: 9, size: "medium" },
+  { id: "carton-500-400-250", name: "물류 카톤 500×400×250", L: 500, W: 400, H: 250, kg: 9, size: "medium" },
+  { id: "carton-550-400-350", name: "물류 카톤 550×400×350", L: 550, W: 400, H: 350, kg: 10, size: "medium" },
+  { id: "carton-550-400-450", name: "물류 카톤 550×400×450", L: 550, W: 400, H: 450, kg: 12, size: "medium" },
+  { id: "carton-600-400-600", name: "물류 카톤 600×400×600", L: 600, W: 400, H: 600, kg: 14, size: "large" },
+  { id: "carton-650-450-400", name: "물류 카톤 650×450×400", L: 650, W: 450, H: 400, kg: 13, size: "large" },
+  { id: "carton-700-500-400", name: "물류 카톤 700×500×400", L: 700, W: 500, H: 400, kg: 15, size: "large" },
+  { id: "carton-750-550-450", name: "물류 카톤 750×550×450", L: 750, W: 550, H: 450, kg: 18, size: "large" },
+  { id: "carton-800-600-500", name: "물류 카톤 800×600×500", L: 800, W: 600, H: 500, kg: 20, size: "large" },
+  { id: "eps-fish-3kg", name: "3kg 스티로폼 어상자", L: 360, W: 260, H: 150, kg: 3, size: "small" },
+  { id: "eps-fish-5kg", name: "5kg 스티로폼 어상자", L: 430, W: 300, H: 155, kg: 5, size: "small" },
+  { id: "eps-fish-7kg", name: "7kg 스티로폼 어상자", L: 545, W: 350, H: 155, kg: 7, size: "small" },
+  { id: "eps-fish-10kg", name: "10kg 스티로폼 어상자", L: 605, W: 410, H: 160, kg: 10, size: "medium" },
+  { id: "eps-fish-15kg", name: "15kg 스티로폼 어상자", L: 680, W: 440, H: 180, kg: 15, size: "medium" },
+  { id: "eps-fish-20kg", name: "20kg 스티로폼 어상자", L: 730, W: 500, H: 200, kg: 20, size: "medium" },
+  { id: "paper-ice-3kg", name: "3kg 종이 아이스박스", L: 300, W: 230, H: 180, kg: 3, size: "small" },
+  { id: "paper-ice-5kg", name: "5kg 종이 아이스박스", L: 380, W: 280, H: 200, kg: 5, size: "small" },
+  { id: "paper-ice-10kg", name: "10kg 종이 아이스박스", L: 450, W: 330, H: 230, kg: 10, size: "medium" },
+  { id: "paper-ice-20kg", name: "20kg 종이 아이스박스", L: 550, W: 400, H: 300, kg: 20, size: "medium" },
+  { id: "water-500-20", name: "500ml 생수 20병 카톤", L: 380, W: 260, H: 225, kg: 11, size: "small" },
+  { id: "drink-500-24", name: "500ml 음료 24병 카톤", L: 400, W: 270, H: 230, kg: 13, size: "small" },
+  { id: "drink-1500-6", name: "1.5L 음료 6병 카톤", L: 300, W: 200, H: 330, kg: 9.5, size: "small" },
+  { id: "drink-2000-6", name: "2L 음료 6병 카톤", L: 330, W: 220, H: 340, kg: 12.5, size: "small" },
+  { id: "can-355-24", name: "355ml 캔 24개입 카톤", L: 390, W: 260, H: 130, kg: 9, size: "small" },
+  { id: "can-500-24", name: "500ml 캔 24개입 카톤", L: 400, W: 270, H: 150, kg: 13, size: "small" },
+  { id: "pet-1800-6", name: "1.8L 페트 6병 카톤", L: 360, W: 250, H: 320, kg: 11, size: "small" },
+  { id: "can-250-30", name: "250ml 캔 30개입 카톤", L: 330, W: 250, H: 130, kg: 8.5, size: "small" },
+  { id: "fruit-5kg", name: "과일 5kg 종이박스", L: 420, W: 320, H: 180, kg: 5, size: "small" },
+  { id: "fruit-10kg", name: "과일 10kg 종이박스", L: 500, W: 360, H: 220, kg: 10, size: "medium" },
+  { id: "veg-10kg", name: "야채 10kg 카톤", L: 520, W: 380, H: 240, kg: 10, size: "medium" },
+  { id: "frozen-10kg", name: "냉동식품 10kg 카톤", L: 520, W: 400, H: 300, kg: 10, size: "medium" },
+  { id: "clothes-mid", name: "의류 중형 카톤", L: 600, W: 450, H: 450, kg: 8, size: "large" },
+  { id: "clothes-large", name: "의류 대형 카톤", L: 700, W: 500, H: 500, kg: 12, size: "large" },
+  { id: "book-std", name: "서적 카톤", L: 450, W: 350, H: 300, kg: 12, size: "medium" },
+  { id: "book-large", name: "서적 대형 카톤", L: 600, W: 450, H: 350, kg: 18, size: "medium" },
+  { id: "monitor-27", name: "27인치 모니터 카톤", L: 700, W: 450, H: 150, kg: 7, size: "medium" },
+  { id: "appliance-small", name: "소형 가전(전자레인지급) 카톤", L: 560, W: 470, H: 360, kg: 12, size: "medium" },
+  { id: "appliance-mid", name: "중형 가전(세탁기급) 카톤", L: 700, W: 750, H: 1000, kg: 70, size: "large" },
+  { id: "appliance-large", name: "대형 가전(냉장고급) 카톤", L: 950, W: 850, H: 1900, kg: 120, size: "large" },
+  { id: "tv-65", name: "65인치 TV 카톤", L: 1650, W: 1000, H: 250, kg: 25, size: "large" },
+  { id: "pallet-t11", name: "T11 팔레트 (1100×1100)", L: 1100, W: 1100, H: 150, kg: 20, size: "pallet" },
+  { id: "pallet-eur", name: "유로팔레트 (1200×800)", L: 1200, W: 800, H: 144, kg: 25, size: "pallet" },
+  { id: "pallet-iso", name: "ISO 팔레트 (1200×1000)", L: 1200, W: 1000, H: 150, kg: 25, size: "pallet" },
+  { id: "pallet-unit-t11", name: "T11 팔레트 적재 유닛", L: 1100, W: 1100, H: 1200, kg: 600, size: "pallet" },
+  { id: "pallet-unit-eur", name: "유로팔레트 적재 유닛", L: 1200, W: 800, H: 1350, kg: 550, size: "pallet" },
+];
+
+const $ = id => document.getElementById(id);
+let viewMode = "iso";
+let rotAngle = -0.58;
+let elevAngle = 0.34;
+let lastPlan = null;
+let currentContKey = "40hc_rf";
+let currentBoxKey = "export_std";
+let currentCatalogName = "";
+let editingKey = null;
+let boxSheetFilter = "all";
+let lastFocus = null;
+let boxNoticeTimer = 0;
+
+function syncContUI() {
+  document.querySelectorAll("#contChips .chip").forEach(el => {
+    el.classList.toggle("active", el.dataset.c === currentContKey);
+  });
+  const c = CONTAINERS[currentContKey];
+  const btn = $("contFullBtn");
+  const hint = $("contPickHint");
+  if (c && !CONT_CHIP_KEYS.includes(currentContKey)) {
+    const group = CONTAINER_GROUPS.find(g => g.key === c.group);
+    btn.classList.add("active");
+    hint.textContent = `선택: ${c.name}${group ? ` · ${group.label}` : ""}`;
+    hint.hidden = false;
+  } else {
+    btn.classList.remove("active");
+    hint.hidden = true;
+    hint.textContent = "";
+  }
+}
+
+function syncBoxUI() {
+  document.querySelectorAll("#boxChips .chip").forEach(el => {
+    el.classList.toggle("active", el.dataset.b === currentBoxKey);
+  });
+  const hint = $("boxPickHint");
+  if (currentBoxKey === "custom" && currentCatalogName) {
+    hint.textContent = `대표 규격 선택: ${currentCatalogName}`;
+    hint.hidden = false;
+  } else {
+    hint.hidden = true;
+    hint.textContent = "";
+  }
+}
+
+document.querySelectorAll("#contChips .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentContKey = btn.dataset.c;
+    const c = CONTAINERS[currentContKey];
+    if (c) {
+      $("cL").value = c.L;
+      $("cW").value = c.W;
+      $("cH").value = c.H;
+      $("cMaxW").value = c.maxW;
+      $("headroom").value = c.headroom;
+      recalc();
+    }
+    syncContUI();
+  });
+});
+
+document.querySelectorAll("#boxChips .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentBoxKey = btn.dataset.b;
+    currentCatalogName = "";
+    const b = BOXES[currentBoxKey];
+    if (b) {
+      $("bL").value = b.L;
+      $("bW").value = b.W;
+      $("bH").value = b.H;
+      $("bKg").value = b.kg;
+      recalc();
+    }
+    syncBoxUI();
+  });
+});
+
+["cL","cW","cH","cMaxW","headroom","bL","bW","bH","bKg","targetQty","useVert"].forEach(id => {
+  $(id).addEventListener("input", () => {
+    if (["cL","cW","cH","cMaxW"].includes(id)) {
+      currentContKey = "custom";
+      syncContUI();
+    }
+    if (["bL","bW","bH","bKg"].includes(id)) {
+      currentBoxKey = "custom";
+      currentCatalogName = "";
+      syncBoxUI();
+    }
+    recalc();
+  });
+});
+
+/* ---------- 규격 피커(바텀시트) 공통 ---------- */
+function normalizeSearch(s) {
+  return String(s).toLowerCase().replace(/[\s×xX*·,_\-\/()]+/g, "");
+}
+function searchTokens(q) {
+  return String(q).trim().toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
+}
+function matchesTokens(tokens, parts) {
+  if (!tokens.length) return true;
+  const textHay = normalizeSearch(parts.text.join(" "));
+  const nameNums = (String(parts.text[0] || "").match(/\d+(?:\.\d+)?/g) || []);
+  const nums = parts.nums.map(n => String(n)).concat(nameNums);
+  const numSet = new Set(nums);
+  const dims = parts.nums.slice(0, 3).map(n => String(n));
+  const combos = [];
+  if (dims.length === 3) {
+    const [a, b, c] = dims;
+    combos.push(a + b + c, a + b, b + a, a + c, c + a, b + c, c + b);
+  } else if (dims.length === 2) {
+    combos.push(dims[0] + dims[1], dims[1] + dims[0]);
+  }
+  return tokens.every(t => {
+    if (!/^\d+(?:\.\d+)?$/.test(t)) return textHay.includes(t);
+    if (numSet.has(t)) return true;
+    if (t.length >= 5 && combos.some(c => c.includes(t))) return true;
+    return false;
+  });
+}
+function sizeByVolume(L, W, H) {
+  const liters = (L * W * H) / 1000000;
+  if (liters < 30) return "small";
+  if (liters < 100) return "medium";
+  return "large";
+}
+
+function openSheet(scrimId, focusId) {
+  lastFocus = document.activeElement;
+  document.querySelectorAll(".scrim").forEach(s => { s.hidden = true; });
+  $(scrimId).hidden = false;
+  document.body.style.overflow = "hidden";
+  setTimeout(() => { const f = $(focusId); if (f) f.focus(); }, 30);
+}
+function closeSheet(scrimId) {
+  const s = $(scrimId);
+  if (!s || s.hidden) return;
+  s.hidden = true;
+  if (document.querySelectorAll(".scrim:not([hidden])").length === 0) {
+    document.body.style.overflow = "";
+  }
+  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+}
+
+function applyContainer(key) {
+  const c = CONTAINERS[key];
+  if (!c) return;
+  currentContKey = key;
+  $("cL").value = c.L;
+  $("cW").value = c.W;
+  $("cH").value = c.H;
+  $("cMaxW").value = c.maxW;
+  $("headroom").value = c.headroom;
+  syncContUI();
+  recalc();
+}
+
+function applyCatalogBox(item) {
+  $("bL").value = item.L;
+  $("bW").value = item.W;
+  $("bH").value = item.H;
+  $("bKg").value = item.kg;
+  currentBoxKey = "custom";
+  currentCatalogName = item.name;
+  syncBoxUI();
+  recalc();
+  closeSheet("boxSheet");
+}
+
+function applyPreset(p) {
+  resetEditing();
+  $("cL").value = p.cL;
+  $("cW").value = p.cW;
+  $("cH").value = p.cH;
+  $("cMaxW").value = p.cMaxW;
+  $("headroom").value = typeof p.headroom === "number" ? p.headroom : 0;
+  currentContKey = (p.contKey && CONTAINERS[p.contKey]) ? p.contKey : "custom";
+  syncContUI();
+
+  $("bL").value = p.bL;
+  $("bW").value = p.bW;
+  $("bH").value = p.bH;
+  $("bKg").value = p.bKg;
+  currentBoxKey = (p.boxKey && BOXES[p.boxKey]) ? p.boxKey : "custom";
+  currentCatalogName = (currentBoxKey === "custom" && p.boxName) ? p.boxName : "";
+  syncBoxUI();
+
+  $("targetQty").value = p.targetQty != null ? p.targetQty : 800;
+  if (typeof p.useVert === "boolean") $("useVert").checked = p.useVert;
+  recalc();
+}
+
+/* ---------- 내 저장 프리셋 ---------- */
+function nextPresetKey() {
+  let n = 1;
+  while (localStorage.getItem(`preset_${n}`) !== null) n++;
+  return `preset_${n}`;
+}
+
+function getSavedPresets() {
+  const out = [];
+  Object.keys(localStorage).filter(k => k.startsWith("preset_")).forEach(k => {
+    try {
+      const p = JSON.parse(localStorage.getItem(k));
+      if (!p || !(+p.bL > 0) || !(+p.bW > 0) || !(+p.bH > 0)) return;
+      out.push(Object.assign({}, p, { key: k }));
+    } catch {}
+  });
+  out.sort((a, b) => (parseInt(a.key.slice(7), 10) || 0) - (parseInt(b.key.slice(7), 10) || 0));
+  return out;
+}
+
+function showBoxNotice(text) {
+  const el = $("boxNotice");
+  el.textContent = text;
+  el.hidden = false;
+  clearTimeout(boxNoticeTimer);
+  boxNoticeTimer = setTimeout(() => { el.hidden = true; el.textContent = ""; }, 3200);
+}
+
+function makeCatalogRow(item) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "list-item";
+  const main = document.createElement("span");
+  main.className = "li-main";
+  const nameEl = document.createElement("span");
+  nameEl.className = "li-name";
+  nameEl.textContent = item.name;
+  const specEl = document.createElement("span");
+  specEl.className = "li-spec";
+  specEl.textContent = `${item.L}×${item.W}×${item.H}mm · ${item.kg}kg`;
+  main.append(nameEl, specEl);
+  const tag = document.createElement("span");
+  tag.className = "li-tag";
+  tag.textContent = SIZE_LABELS[item.size];
+  btn.append(main, tag);
+  btn.addEventListener("click", () => applyCatalogBox(item));
+  return btn;
+}
+
+function makeSavedRow(entry) {
+  const { p, key, contName } = entry;
+  const row = document.createElement("div");
+  row.className = "list-item saved-item";
+
+  const main = document.createElement("button");
+  main.type = "button";
+  main.className = "li-main";
+  const top = document.createElement("span");
+  top.className = "li-top";
+  const nameEl = document.createElement("span");
+  nameEl.className = "li-name";
+  nameEl.textContent = p.name || `${p.bL}×${p.bW}×${p.bH}`;
+  const badge = document.createElement("span");
+  badge.className = "badge-mine";
+  badge.textContent = "내 저장";
+  top.append(nameEl, badge);
+
+  const specEl = document.createElement("span");
+  specEl.className = "li-spec";
+  const bits = [`${p.bL}×${p.bW}×${p.bH}mm`, `${p.bKg}kg`, contName];
+  if (+p.headroom > 0) bits.push(`여유 ${p.headroom}mm`);
+  if (p.useVert) bits.push("세움 채움");
+  bits.push(`목표 ${Number(p.targetQty || 0).toLocaleString()}박스`);
+  specEl.textContent = bits.join(" · ");
+  main.append(top, specEl);
+  main.addEventListener("click", () => {
+    applyPreset(p);
+    closeSheet("boxSheet");
+  });
+
+  const del = document.createElement("button");
+  del.type = "button";
+  del.className = "li-del";
+  del.textContent = "삭제";
+  let armed = false;
+  let armTimer = 0;
+  del.addEventListener("click", () => {
+    if (!armed) {
+      armed = true;
+      del.textContent = "한 번 더";
+      del.classList.add("armed");
+      clearTimeout(armTimer);
+      armTimer = setTimeout(() => {
+        armed = false;
+        del.textContent = "삭제";
+        del.classList.remove("armed");
+      }, 2600);
+      return;
+    }
+    clearTimeout(armTimer);
+    localStorage.removeItem(key);
+    if (editingKey === key) resetEditing();
+    showBoxNotice(`‘${p.name || `${p.bL}×${p.bW}×${p.bH}`}’ 규격을 삭제했어요.`);
+    renderBoxSheet();
+    renderSaved();
+  });
+
+  row.append(main, del);
+  return row;
+}
+
+function makeContainerRow(key, c) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "list-item";
+  const main = document.createElement("span");
+  main.className = "li-main";
+  const top = document.createElement("span");
+  top.className = "li-top";
+  const nameEl = document.createElement("span");
+  nameEl.className = "li-name";
+  nameEl.textContent = c.name;
+  top.append(nameEl);
+  if (key === currentContKey) {
+    const badge = document.createElement("span");
+    badge.className = "badge-cur";
+    badge.textContent = "선택됨";
+    top.append(badge);
+  }
+  const specEl = document.createElement("span");
+  specEl.className = "li-spec";
+  let spec = `${c.L.toLocaleString()}×${c.W.toLocaleString()}×${c.H.toLocaleString()}mm · 최대 ${c.maxW.toLocaleString()}kg`;
+  if (c.headroom > 0) spec += ` · 상단 여유 ${c.headroom}mm`;
+  specEl.textContent = spec;
+  main.append(top, specEl);
+  btn.append(main);
+  btn.addEventListener("click", () => {
+    applyContainer(key);
+    closeSheet("contSheet");
+  });
+  return btn;
+}
+
+function renderBoxSheet() {
+  const list = $("boxList");
+  list.textContent = "";
+  const tokens = searchTokens($("boxSearch").value);
+  const saved = getSavedPresets();
+  const rows = [];
+
+  saved.forEach(p => {
+    const size = sizeByVolume(+p.bL, +p.bW, +p.bH);
+    if (boxSheetFilter === "mine" || boxSheetFilter === "all" || boxSheetFilter === size) {
+      const cont = CONTAINERS[p.contKey];
+      const contName = cont ? cont.name : "직접 입력";
+      if (matchesTokens(tokens, { text: [p.name || "", `${p.bKg}kg`, contName, "내 저장"], nums: [p.bL, p.bW, p.bH, p.cL, p.cW, p.cH, p.cMaxW, p.targetQty] })) {
+        rows.push({ kind: "saved", p, key: p.key, contName });
+      }
+    }
+  });
+
+  if (boxSheetFilter !== "mine") {
+    BOX_CATALOG.forEach(item => {
+      if (boxSheetFilter === "all" || boxSheetFilter === item.size) {
+        if (matchesTokens(tokens, { text: [item.name, `${item.kg}kg`, SIZE_LABELS[item.size]], nums: [item.L, item.W, item.H] })) {
+          rows.push({ kind: "catalog", item });
+        }
+      }
+    });
+  }
+
+  if (boxSheetFilter === "mine") {
+    $("boxCount").textContent = `내 저장 ${rows.length}개`;
+  } else if (boxSheetFilter === "all") {
+    $("boxCount").textContent = tokens.length
+      ? `검색 결과 ${rows.length}개 · 대표 100종 + 내 저장 ${saved.length}개`
+      : `대표 100종 + 내 저장 ${saved.length}개`;
+  } else {
+    $("boxCount").textContent = `${SIZE_LABELS[boxSheetFilter]} ${rows.length}개 · 대표 100종 기준`;
+  }
+
+  if (!rows.length) {
+    const empty = document.createElement("div");
+    empty.className = "sheet-empty";
+    empty.textContent = boxSheetFilter === "mine"
+      ? "저장된 규격이 아직 없어요. 이 화면을 닫고 ‘자주 쓰는 규격 저장’에서 추가해 보세요."
+      : "검색 결과가 없어요. 이름이나 치수 숫자(예: 400 300, 7kg)로 다시 찾아보세요.";
+    list.appendChild(empty);
+    return;
+  }
+
+  rows.forEach(r => {
+    list.appendChild(r.kind === "saved" ? makeSavedRow(r) : makeCatalogRow(r.item));
+  });
+}
+
+function renderContSheet() {
+  const list = $("contList");
+  list.textContent = "";
+  const tokens = searchTokens($("contSearch").value);
+  let shown = 0;
+
+  CONTAINER_GROUPS.forEach(g => {
+    const keys = Object.keys(CONTAINERS).filter(k => CONTAINERS[k].group === g.key);
+    const matched = keys.filter(k => {
+      const c = CONTAINERS[k];
+      return matchesTokens(tokens, { text: [c.name, g.label, "컨테이너 화물차"], nums: [c.L, c.W, c.H, c.maxW, c.headroom] });
+    });
+    if (!matched.length) return;
+    const label = document.createElement("div");
+    label.className = "sheet-group-label";
+    label.textContent = g.label;
+    list.appendChild(label);
+    matched.forEach(k => {
+      list.appendChild(makeContainerRow(k, CONTAINERS[k]));
+      shown++;
+    });
+  });
+
+  $("contCount").textContent = tokens.length ? `검색 결과 ${shown} / 16종` : "16종";
+  if (!shown) {
+    const empty = document.createElement("div");
+    empty.className = "sheet-empty";
+    empty.textContent = "검색 결과가 없어요. 이름이나 치수 숫자(예: 40ft, 2440)로 다시 찾아보세요.";
+    list.appendChild(empty);
+  }
+}
+
+function syncBoxFilterChips() {
+  document.querySelectorAll("#boxFilters .chip").forEach(el => {
+    el.classList.toggle("active", el.dataset.f === boxSheetFilter);
+  });
+}
+
+$("boxPickBtn").addEventListener("click", () => {
+  boxSheetFilter = "all";
+  $("boxSearch").value = "";
+  $("boxNotice").hidden = true;
+  $("boxNotice").textContent = "";
+  syncBoxFilterChips();
+  renderBoxSheet();
+  openSheet("boxSheet", "boxSearch");
+});
+$("boxSheetClose").addEventListener("click", () => closeSheet("boxSheet"));
+$("boxSheet").addEventListener("click", e => { if (e.target === $("boxSheet")) closeSheet("boxSheet"); });
+$("boxSearch").addEventListener("input", renderBoxSheet);
+document.querySelectorAll("#boxFilters .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    boxSheetFilter = btn.dataset.f;
+    syncBoxFilterChips();
+    renderBoxSheet();
+  });
+});
+
+$("contFullBtn").addEventListener("click", () => {
+  $("contSearch").value = "";
+  renderContSheet();
+  openSheet("contSheet", "contSearch");
+});
+$("contSheetClose").addEventListener("click", () => closeSheet("contSheet"));
+$("contSheet").addEventListener("click", e => { if (e.target === $("contSheet")) closeSheet("contSheet"); });
+$("contSearch").addEventListener("input", renderContSheet);
+
+window.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  document.querySelectorAll(".scrim:not([hidden])").forEach(s => closeSheet(s.id));
+});
+
+document.querySelectorAll(".view-btns .btn-seg").forEach(btn => {
+  btn.addEventListener("click", () => {
+    viewMode = btn.dataset.v;
+    document.querySelectorAll(".view-btns .btn-seg").forEach(b => b.classList.toggle("active", b === btn));
+    if (viewMode === "iso") {
+      rotAngle = -0.58;
+      elevAngle = 0.34;
+      $("viewHint").textContent = "드래그해 상하좌우 회전 · 빨간 점선은 적재 한계선";
+    } else if (viewMode === "side") {
+      $("viewHint").textContent = "측면도 · 안쪽(냉동기/벽)에서 입구(도어) 방향";
+    } else {
+      $("viewHint").textContent = "정면 단면 · 한 열의 눕힘·세움 적재 구성";
+    }
+    draw();
+  });
+});
+
+function rowMetrics(layers, cols, vertCols, bW, bH, effH) {
+  const flat = cols * layers;
+  let vertLayers = 0;
+  if (vertCols > 0) {
+    const targetH = layers * bH;
+    const byTarget = Math.floor(targetH / bW);
+    const byRoof = Math.floor(effH / bW);
+    vertLayers = Math.max(0, Math.min(byTarget, byRoof));
+  }
+  const vert = vertCols * vertLayers;
+  return { flat, vert, vertLayers, total: flat + vert };
+}
+
+function makePlanRow(dotColor, mainText, descText, qtyText) {
+  const row = document.createElement("div");
+  row.className = "plan-row";
+  const left = document.createElement("div");
+  left.className = "plan-left";
+  const dot = document.createElement("span");
+  dot.className = "plan-dot";
+  dot.style.background = dotColor;
+  const textBox = document.createElement("div");
+  const main = document.createElement("div");
+  main.className = "plan-main";
+  main.textContent = mainText;
+  const desc = document.createElement("div");
+  desc.className = "plan-desc";
+  desc.textContent = descText;
+  textBox.append(main, desc);
+  left.append(dot, textBox);
+  const qty = document.createElement("div");
+  qty.className = "plan-qty";
+  qty.textContent = qtyText;
+  row.append(left, qty);
+  return row;
+}
+
+function recalc() {
+  const cL = Math.max(500, +$("cL").value || 11585);
+  const cW = Math.max(500, +$("cW").value || 2290);
+  const cH = Math.max(500, +$("cH").value || 2554);
+  const cMaxW = Math.max(500, +$("cMaxW").value || 29000);
+  const headroom = Math.max(0, Math.min(cH - 200, +$("headroom").value || 0));
+  const effH = cH - headroom;
+
+  const isReefer = CONTAINERS[currentContKey] ? CONTAINERS[currentContKey].isReefer : (headroom > 0);
+  $("effHint").textContent = headroom > 0
+    ? `상단 ${headroom.toLocaleString()}mm 여유 반영 · 실제 적재 가능 높이 ${effH.toLocaleString()}mm`
+    : `상단 여유 없음 · 내부 높이 ${effH.toLocaleString()}mm 전체 사용`;
+
+  const bL = Math.max(50, +$("bL").value || 500);
+  const bW = Math.max(50, +$("bW").value || 400);
+  const bH = Math.max(50, +$("bH").value || 300);
+  const bKg = Math.max(0.1, +$("bKg").value || 12);
+  const target = Math.max(1, Math.round(+$("targetQty").value || 800));
+  const useVert = $("useVert").checked;
+
+  const rowsMax = Math.floor(cL / bL);
+  const cols = Math.floor(cW / bW);
+  const remW = cW - cols * bW;
+  const vertCols = (useVert && remW >= bH) ? Math.floor(remW / bH) : 0;
+  const maxFlatLayers = Math.floor(effH / bH);
+
+  const fullRow = rowMetrics(maxFlatLayers, cols, vertCols, bW, bH, effH);
+  const maxByVol = rowsMax * fullRow.total;
+  const maxByWeight = Math.floor(cMaxW / bKg);
+  const maxTotal = Math.min(maxByVol, maxByWeight);
+  const limitBy = maxByWeight < maxByVol ? "중량 기준" : "부피 기준";
+
+  $("kMax").textContent = maxTotal.toLocaleString();
+  $("kMaxSub").textContent = `${limitBy} · 최대 ${rowsMax}열 × 열당 ${fullRow.total}박스`;
+
+  const rate = maxTotal > 0 ? Math.round((target / maxTotal) * 100) : 0;
+  $("kRate").textContent = `${rate}%`;
+  const gaugePct = Math.max(0, Math.min(100, rate));
+  const gaugeFill = $("kRateFill");
+  gaugeFill.style.width = `${gaugePct}%`;
+  gaugeFill.classList.toggle("over", target > maxTotal || maxTotal <= 0);
+  $("kRateWrap").setAttribute("aria-valuenow", String(gaugePct));
+  const pill = $("kStatus");
+  pill.className = "status-pill";
+  if (maxTotal <= 0) {
+    pill.classList.add("warn");
+    pill.textContent = "적재 불가";
+    $("kRateSub").textContent = "박스 크기 확인";
+  } else if (target > maxTotal) {
+    pill.classList.add("warn");
+    pill.textContent = `${(target - maxTotal).toLocaleString()}박스 초과`;
+    $("kRateSub").textContent = limitBy;
+  } else {
+    pill.classList.add("ok");
+    pill.textContent = "적재 가능";
+    $("kRateSub").textContent = `여유 ${(maxTotal - target).toLocaleString()}박스`;
+  }
+
+  const rowsData = [];
+  const alertEl = $("planAlert");
+  const listEl = $("planList");
+  alertEl.textContent = "";
+  listEl.textContent = "";
+
+  function showNotice(kind, text) {
+    const div = document.createElement("div");
+    div.className = `notice ${kind}`;
+    div.textContent = text;
+    alertEl.appendChild(div);
+  }
+
+  if (maxTotal <= 0) {
+    showNotice("danger", "컨테이너 내부 규격보다 박스가 커서 적재할 수 없습니다. 치수를 다시 확인해 주세요.");
+  } else if (target > maxTotal) {
+    const reason = maxByWeight < maxByVol
+      ? `허용 중량(${(cMaxW/1000).toFixed(1)}t) 제한 때문입니다. 공간이 남아도 중량을 넘기면 선적할 수 없어요.`
+      : `공간(부피) 제한 때문입니다. 컨테이너를 추가하거나 수량을 줄여야 해요.`;
+    showNotice("danger", `목표 수량 ${target.toLocaleString()}박스가 최대 ${maxTotal.toLocaleString()}박스를 초과해요. ${reason}`);
+    const capRows = Math.min(rowsMax, Math.ceil(maxTotal / Math.max(1, fullRow.total)));
+    let rem = maxTotal;
+    for (let r = 0; r < capRows; r++) {
+      const q = Math.min(fullRow.total, rem);
+      rem -= q;
+      const flatLayers = q === fullRow.total ? maxFlatLayers : Math.max(1, Math.min(maxFlatLayers, Math.ceil(q / Math.max(1, cols))));
+      rowsData.push({ layers: flatLayers, vertLayers: q === fullRow.total ? fullRow.vertLayers : 0, group: 0, total: q });
+    }
+  } else {
+    // 2-step floor-filling plan (안쪽에서 입구 도어까지 바닥을 채워 쏠림 방지)
+    let bestPlan = null;
+    for (let hi = maxFlatLayers; hi >= 1; hi--) {
+      const mHi = rowMetrics(hi, cols, vertCols, bW, bH, effH);
+      const lo = Math.max(1, hi - 2);
+      const mLo = rowMetrics(lo, cols, vertCols, bW, bH, effH);
+      if (target <= rowsMax * mHi.total && target >= rowsMax * mLo.total) {
+        const step = Math.max(1, mHi.total - mLo.total);
+        let nHi = mHi.total === mLo.total ? rowsMax : Math.floor((target - rowsMax * mLo.total) / step);
+        nHi = Math.max(0, Math.min(rowsMax, nHi));
+        let sum = nHi * mHi.total + (rowsMax - nHi) * mLo.total;
+        while (sum < target && nHi < rowsMax) {
+          nHi++;
+          sum = nHi * mHi.total + (rowsMax - nHi) * mLo.total;
+        }
+        const diff = sum - target;
+        if (diff >= 0 && diff < mLo.total) {
+          bestPlan = { hi, lo, mHi, mLo, nHi, nLo: rowsMax - nHi, lastQty: mLo.total - diff };
+          break;
+        }
+      }
+    }
+
+    if (bestPlan) {
+      const { hi, lo, mHi, mLo, nHi, nLo, lastQty } = bestPlan;
+      for (let r = 0; r < rowsMax; r++) {
+        if (r < nHi) {
+          rowsData.push({ layers: hi, vertLayers: mHi.vertLayers, group: 0, total: mHi.total });
+        } else if (r < rowsMax - 1 || lastQty === mLo.total) {
+          rowsData.push({ layers: lo, vertLayers: mLo.vertLayers, group: 1, total: mLo.total });
+        } else {
+          // 마지막 열은 실제 수량에 맞춰 눕힘 단수 계산
+          const lastLayers = Math.max(1, Math.min(lo, Math.ceil(lastQty / Math.max(1, cols))));
+          rowsData.push({ layers: lastLayers, vertLayers: 0, group: 2, total: lastQty });
+        }
+      }
+      const gapCm = ((cL - rowsMax * bL) / 10).toFixed(1);
+      showNotice("info", `안쪽 벽부터 입구(도어)까지 ${rowsMax}열 바닥을 모두 채워 쏠림을 줄였어요. 도어 앞 여유는 약 ${gapCm}cm입니다.`);
+
+      if (nHi > 0) {
+        const label = nHi === 1 ? `1열` : `1~${nHi}열`;
+        const vertTxt = vertCols > 0 ? ` + 세움 ${vertCols}줄×${mHi.vertLayers}단` : "";
+        listEl.appendChild(makePlanRow(
+          "var(--blue)",
+          `${label} · ${hi}단 (열당 ${mHi.total}박스)`,
+          `안쪽 구간 · 눕힘 ${cols}줄×${hi}단${vertTxt} · 높이 ${((hi*bH)/1000).toFixed(2)}m`,
+          `${(nHi * mHi.total).toLocaleString()}박스`
+        ));
+      }
+      const loFullRows = (lastQty === mLo.total) ? nLo : Math.max(0, nLo - 1);
+      if (loFullRows > 0) {
+        const sR = nHi + 1, eR = nHi + loFullRows;
+        const label = sR === eR ? `${sR}열` : `${sR}~${eR}열`;
+        const vertTxt = vertCols > 0 ? ` + 세움 ${vertCols}줄×${mLo.vertLayers}단` : "";
+        listEl.appendChild(makePlanRow(
+          "var(--teal)",
+          `${label} · ${lo}단 (열당 ${mLo.total}박스)`,
+          `계단식 지지 구간 · 눕힘 ${cols}줄×${lo}단${vertTxt} · 높이 ${((lo*bH)/1000).toFixed(2)}m`,
+          `${(loFullRows * mLo.total).toLocaleString()}박스`
+        ));
+      }
+      if (lastQty !== mLo.total && nLo > 0) {
+        listEl.appendChild(makePlanRow(
+          "var(--amber)",
+          `${rowsMax}열 · 입구 마무리 열`,
+          `도어 앞 잔여 수량 배치`,
+          `${lastQty.toLocaleString()}박스`
+        ));
+      }
+    } else {
+      const lowLayers = Math.min(3, Math.max(1, maxFlatLayers));
+      const mLow = rowMetrics(lowLayers, cols, vertCols, bW, bH, effH);
+      const usedRows = Math.min(rowsMax, Math.ceil(target / Math.max(1, mLow.total)));
+      let rem = target;
+      for (let r = 0; r < usedRows; r++) {
+        const q = Math.min(mLow.total, rem);
+        rem -= q;
+        const l = Math.max(1, Math.min(lowLayers, Math.ceil(q / Math.max(1, cols))));
+        rowsData.push({ layers: l, vertLayers: q === mLow.total ? mLow.vertLayers : 0, group: r === usedRows - 1 ? 2 : 0, total: q });
+      }
+      showNotice("info", `수량이 적어 바닥 전체 1단을 못 채워요. 안쪽 ${usedRows}열에만 낮게 쌓고, 입구 쪽은 고정바(쇼링바)나 완충재로 막아 주세요.`);
+      listEl.appendChild(makePlanRow(
+        "var(--blue)",
+        `1~${usedRows}열 · 저단 적재`,
+        `소량 적재 · 고정바(쇼링바) 사용 권장`,
+        `${target.toLocaleString()}박스`
+      ));
+    }
+  }
+
+  $("kRows").textContent = `${rowsData.length}/${rowsMax}열`;
+  $("kRowsSub").textContent = `눕힘 ${cols}줄${vertCols ? ` + 세움 ${vertCols}줄` : ""}`;
+  const actualQty = Math.min(target, maxTotal);
+  const totalKg = actualQty * bKg;
+  $("kWeight").textContent = `${(totalKg / 1000).toFixed(2)}t`;
+  $("kWeightSub").textContent = `허용 ${(cMaxW / 1000).toFixed(1)}t`;
+
+  lastPlan = { cL, cW, cH, effH, headroom, isReefer, bL, bW, bH, cols, vertCols, rowsData };
+  draw();
+}
+
+function draw() {
+  if (!lastPlan) return;
+  const canvas = $("view3d");
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (!w || !h) return;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+
+  const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  // Engineering backdrop: soft gradient + faint radial light
+  const bg = ctx.createLinearGradient(0, 0, w * 0.35, h);
+  if (isDark) {
+    bg.addColorStop(0, "#181B22");
+    bg.addColorStop(1, "#101217");
+  } else {
+    bg.addColorStop(0, "#FCFDFE");
+    bg.addColorStop(1, "#EBEFF5");
+  }
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  const glow = ctx.createRadialGradient(w * 0.5, h * 0.32, 0, w * 0.5, h * 0.32, Math.max(w, h) * 0.72);
+  glow.addColorStop(0, isDark ? "rgba(96,165,250,0.10)" : "rgba(255,255,255,0.92)");
+  glow.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  const { cL, cW, cH, effH, headroom, isReefer, bL, bW, bH, cols, vertCols, rowsData } = lastPlan;
+  const labelColor = isDark ? "#CBD5E1" : "#475569";
+  const frameColor = isDark ? "rgba(182,186,196,0.45)" : "rgba(95,101,110,0.45)";
+  const gridColor = isDark ? "rgba(148,163,184,0.16)" : "rgba(71,85,105,0.11)";
+  const redlineColor = isDark ? "#F87171" : "#DC2626";
+  const topLight = isDark ? "rgba(255,255,255,0.24)" : "rgba(255,255,255,0.55)";
+  const cellStroke = isDark ? "rgba(16,17,20,0.5)" : "rgba(15,23,42,0.14)";
+
+  const COLORS = [
+    { top: "#7DB4FB", side: "#1D4ED8", front: "#3B82F6" },
+    { top: "#5EEAD4", side: "#0F766E", front: "#14B8A6" },
+    { top: "#FCD34D", side: "#B45309", front: "#F59E0B" }
+  ];
+
+  const frontName = isReefer ? "안쪽(냉동기)" : "안쪽(벽)";
+
+  if (viewMode === "side") {
+    const padX = 28, padY = 34;
+    const scale = Math.min((w - padX * 2) / cL, (h - padY * 2) / cH);
+    const ox = (w - cL * scale) / 2;
+    const oy = h - padY + 8;
+
+    // Faint blueprint grid inside the container rect
+    ctx.save();
+    ctx.strokeStyle = gridColor;
+    ctx.lineWidth = 0.6;
+    ctx.beginPath();
+    for (let x = 1000; x < cL; x += 1000) {
+      const gx = ox + x * scale;
+      ctx.moveTo(gx, oy);
+      ctx.lineTo(gx, oy - cH * scale);
+    }
+    for (let z = 500; z < cH; z += 500) {
+      const gy = oy - z * scale;
+      ctx.moveTo(ox, gy);
+      ctx.lineTo(ox + cL * scale, gy);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = frameColor;
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(ox, oy - cH * scale, cL * scale, cH * scale);
+
+    if (headroom > 0) {
+      const ry = oy - effH * scale;
+      ctx.save();
+      ctx.strokeStyle = redlineColor;
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(ox, ry);
+      ctx.lineTo(ox + cL * scale, ry);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    rowsData.forEach((row, r) => {
+      const col = COLORS[row.group];
+      const rx = ox + r * bL * scale;
+      const rw = Math.max(1, bL * scale - 1);
+      for (let l = 0; l < row.layers; l++) {
+        const ry = oy - (l + 1) * bH * scale;
+        const bhPx = Math.max(1, bH * scale - 1);
+        ctx.fillStyle = col.front;
+        ctx.fillRect(rx, ry, rw, bhPx);
+        ctx.fillStyle = topLight;
+        ctx.fillRect(rx, ry, rw, 1);
+      }
+    });
+
+    // Soft contact shadow along the container floor
+    const floorShadow = ctx.createLinearGradient(0, oy, 0, oy + 10);
+    floorShadow.addColorStop(0, isDark ? "rgba(0,0,0,0.42)" : "rgba(15,23,42,0.16)");
+    floorShadow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = floorShadow;
+    ctx.fillRect(ox, oy, cL * scale, 10);
+
+    ctx.fillStyle = labelColor;
+    ctx.font = "600 11.5px Pretendard, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(frontName, ox, oy - cH * scale - 8);
+    ctx.textAlign = "right";
+    ctx.fillText("입구(도어)", ox + cL * scale, oy - cH * scale - 8);
+
+    // 측면도 숫자 표기: 가로(하단)=열 번호, 세로(왼쪽)=단수
+    const rowPx = bL * scale;
+    const step = rowPx < 13 ? Math.ceil(13 / Math.max(1, rowPx)) : 1;
+    ctx.font = "600 9.5px Pretendard, sans-serif";
+    ctx.textAlign = "center";
+    const maxRowLayers = rowsData.reduce((m, r) => Math.max(m, r.layers), 0);
+    rowsData.forEach((row, r) => {
+      const cxRow = ox + (r + 0.5) * bL * scale;
+      const topY = oy - row.layers * bH * scale - 4;
+      if (r % step === 0 || r === rowsData.length - 1) {
+        ctx.fillStyle = labelColor;
+        ctx.fillText(String(row.layers), cxRow, Math.max(oy - cH * scale + 10, topY));
+      }
+      if (r === 0 || (r + 1) % 5 === 0 || r === rowsData.length - 1) {
+        ctx.fillStyle = isDark ? "#94A3B8" : "#64748B";
+        ctx.fillText(r === rowsData.length - 1 ? `${r + 1}열` : String(r + 1), cxRow, Math.min(h - 4, oy + 14));
+      }
+    });
+    // 세로(왼쪽 바깥) 단수 눈금
+    const layerPx = bH * scale;
+    const lStep = layerPx < 13 ? Math.ceil(13 / Math.max(1, layerPx)) : 1;
+    ctx.textAlign = "right";
+    for (let l = 1; l <= maxRowLayers; l++) {
+      if (l === 1 || l % lStep === 0 || l === maxRowLayers) {
+        const ly = oy - (l - 0.5) * bH * scale + 3;
+        ctx.fillStyle = isDark ? "#94A3B8" : "#64748B";
+        ctx.fillText(l === maxRowLayers ? `${l}단` : String(l), ox - 5, ly);
+      }
+    }
+    return;
+  }
+
+  if (viewMode === "front") {
+    const padX = 36, padY = 34;
+    const scale = Math.min((w - padX * 2) / cW, (h - padY * 2) / cH);
+    const ox = (w - cW * scale) / 2;
+    const oy = h - padY + 8;
+
+    // Faint blueprint grid inside the container rect
+    ctx.save();
+    ctx.strokeStyle = gridColor;
+    ctx.lineWidth = 0.6;
+    ctx.beginPath();
+    for (let x = 500; x < cW; x += 500) {
+      const gx = ox + x * scale;
+      ctx.moveTo(gx, oy);
+      ctx.lineTo(gx, oy - cH * scale);
+    }
+    for (let z = 500; z < cH; z += 500) {
+      const gy = oy - z * scale;
+      ctx.moveTo(ox, gy);
+      ctx.lineTo(ox + cW * scale, gy);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = frameColor;
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(ox, oy - cH * scale, cW * scale, cH * scale);
+
+    if (headroom > 0) {
+      const ry = oy - effH * scale;
+      ctx.save();
+      ctx.strokeStyle = redlineColor;
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(ox, ry);
+      ctx.lineTo(ox + cW * scale, ry);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const row = rowsData[0] || { layers: 0, vertLayers: 0 };
+    // 눕힘 줄
+    for (let c = 0; c < cols; c++) {
+      const cx = ox + c * bW * scale;
+      const cwPx = Math.max(1, bW * scale - 1);
+      for (let l = 0; l < row.layers; l++) {
+        const ry = oy - (l + 1) * bH * scale;
+        const bhPx = Math.max(1, bH * scale - 1);
+        ctx.fillStyle = "#3B82F6";
+        ctx.fillRect(cx + 0.5, ry, cwPx, bhPx);
+        ctx.fillStyle = topLight;
+        ctx.fillRect(cx + 0.5, ry, cwPx, 1);
+      }
+    }
+    // 세움 줄 (vertCols 전체를 실제 줄 수만큼 정확히 렌더)
+    const vStart = ox + cols * bW * scale;
+    for (let vc = 0; vc < vertCols; vc++) {
+      const vx = vStart + vc * bH * scale;
+      const vwPx = Math.max(1, bH * scale - 1);
+      for (let vl = 0; vl < row.vertLayers; vl++) {
+        const ry = oy - (vl + 1) * bW * scale;
+        const vhPx = Math.max(1, bW * scale - 1);
+        ctx.fillStyle = "#1D4ED8";
+        ctx.fillRect(vx + 0.5, ry, vwPx, vhPx);
+        ctx.fillStyle = topLight;
+        ctx.fillRect(vx + 0.5, ry, vwPx, 1);
+      }
+    }
+
+    // 정면 단면 숫자 표기: 가로(하단)=줄 번호, 세로(왼쪽)=단수
+    ctx.font = "600 10px Pretendard, sans-serif";
+    ctx.textAlign = "center";
+    if (cols > 0 && row.layers > 0) {
+      const flatCenterX = ox + (cols * bW * scale) / 2;
+      const flatTopY = oy - row.layers * bH * scale - 5;
+      ctx.fillStyle = isDark ? "#93C5FD" : "#1D4ED8";
+      ctx.fillText(`${cols}×${row.layers}단`, flatCenterX, Math.max(oy - cH * scale + 11, flatTopY));
+    }
+    if (vertCols > 0 && row.vertLayers > 0) {
+      const vertCenterX = vStart + (vertCols * bH * scale) / 2;
+      const vertTopY = oy - row.vertLayers * bW * scale - 5;
+      ctx.fillStyle = isDark ? "#BFDBFE" : "#1E3A8A";
+      ctx.fillText(`${vertCols}×${row.vertLayers}`, vertCenterX, Math.max(oy - cH * scale + 11, vertTopY));
+    }
+    // 가로(하단) 줄 번호
+    ctx.font = "600 9.5px Pretendard, sans-serif";
+    const colPx = bW * scale;
+    const cStep = colPx < 14 ? Math.ceil(14 / Math.max(1, colPx)) : 1;
+    for (let c = 0; c < cols; c++) {
+      if (c === 0 || (c + 1) % cStep === 0 || c === cols - 1) {
+        const cxCol = ox + (c + 0.5) * bW * scale;
+        ctx.fillStyle = isDark ? "#94A3B8" : "#64748B";
+        ctx.fillText(c === cols - 1 && vertCols === 0 ? `${c + 1}줄` : String(c + 1), cxCol, Math.min(h - 4, oy + 14));
+      }
+    }
+    if (vertCols > 0) {
+      const vMidX = vStart + (vertCols * bH * scale) / 2;
+      ctx.fillStyle = isDark ? "#93C5FD" : "#1D4ED8";
+      ctx.fillText(`세움${vertCols}`, vMidX, Math.min(h - 4, oy + 14));
+    }
+    // 세로(왼쪽 바깥) 단수 눈금
+    const fLayerPx = bH * scale;
+    const flStep = fLayerPx < 13 ? Math.ceil(13 / Math.max(1, fLayerPx)) : 1;
+    ctx.textAlign = "right";
+    for (let l = 1; l <= row.layers; l++) {
+      if (l === 1 || l % flStep === 0 || l === row.layers) {
+        const ly = oy - (l - 0.5) * bH * scale + 3;
+        ctx.fillStyle = isDark ? "#94A3B8" : "#64748B";
+        ctx.fillText(l === row.layers ? `${l}단` : String(l), ox - 6, ly);
+      }
+    }
+
+    // Soft contact shadow along the container floor
+    const floorShadow = ctx.createLinearGradient(0, oy, 0, oy + 10);
+    floorShadow.addColorStop(0, isDark ? "rgba(0,0,0,0.42)" : "rgba(15,23,42,0.16)");
+    floorShadow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = floorShadow;
+    ctx.fillRect(ox, oy, cW * scale, 10);
+
+    ctx.fillStyle = labelColor;
+    ctx.font = "600 11.5px Pretendard, sans-serif";
+    ctx.textAlign = "center";
+    const totalUsedW = cols * bW + vertCols * bH;
+    const remMm = Math.max(0, cW - totalUsedW);
+    ctx.fillText(`눕힘 ${cols}줄${vertCols ? ` + 세움 ${vertCols}줄` : ""} · 좌우 여유 ${remMm}mm`, w / 2, oy - cH * scale - 8);
+    return;
+  }
+
+  // 3D Isometric projection
+  const cx = cL / 2, cy = cW / 2, cz = cH / 2;
+  const cosA = Math.cos(rotAngle), sinA = Math.sin(rotAngle);
+  const cosE = Math.cos(elevAngle), sinE = Math.sin(elevAngle);
+  const scale = Math.min(w / (cL * 1.18), h / (cH * 2.15));
+
+  function proj(x, y, z) {
+    const dx = x - cx, dy = y - cy, dz = z - cz;
+    const x1 = dx * cosA - dy * sinA;
+    const y1 = dx * sinA + dy * cosA;
+    const y2 = y1 * sinE + dz * cosE;
+    return [w / 2 + x1 * scale, h / 2 - y2 * scale, y1 * cosE - dz * sinE];
+  }
+
+  // Faint floor grid (blueprint feel)
+  ctx.save();
+  ctx.strokeStyle = gridColor;
+  ctx.lineWidth = 0.6;
+  for (let x = 1000; x < cL; x += 1000) {
+    const a = proj(x, 0, 0), b = proj(x, cW, 0);
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.stroke();
+  }
+  for (let y = 500; y < cW; y += 500) {
+    const a = proj(0, y, 0), b = proj(cL, y, 0);
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  const pts = [
+    [0,0,0],[cL,0,0],[cL,cW,0],[0,cW,0],
+    [0,0,cH],[cL,0,cH],[cL,cW,cH],[0,cW,cH]
+  ].map(p => proj(p[0], p[1], p[2]));
+  const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  ctx.strokeStyle = frameColor;
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 3]);
+  edges.forEach(([i, j]) => {
+    ctx.beginPath();
+    ctx.moveTo(pts[i][0], pts[i][1]);
+    ctx.lineTo(pts[j][0], pts[j][1]);
+    ctx.stroke();
+  });
+  ctx.setLineDash([]);
+
+  if (headroom > 0) {
+    const rPts = [[0,0,effH],[cL,0,effH],[cL,cW,effH],[0,cW,effH]].map(p => proj(p[0], p[1], p[2]));
+    ctx.strokeStyle = redlineColor;
+    ctx.lineWidth = 1.1;
+    ctx.setLineDash([5, 4]);
+    [[0,1],[1,2],[2,3],[3,0]].forEach(([i, j]) => {
+      ctx.beginPath();
+      ctx.moveTo(rPts[i][0], rPts[i][1]);
+      ctx.lineTo(rPts[j][0], rPts[j][1]);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+  }
+
+  // Soft contact shadow under the loaded block
+  if (rowsData.length > 0) {
+    const loadL = Math.min(cL, rowsData.length * bL);
+    const maxVertW = rowsData.reduce((m, r) => Math.max(m, r.vertLayers > 0 ? vertCols * bH : 0), 0);
+    const loadW = Math.min(cW, cols * bW + maxVertW);
+    const sPts = [[0,0,0],[loadL,0,0],[loadL,loadW,0],[0,loadW,0]].map(p => {
+      const q = proj(p[0], p[1], p[2]);
+      return [q[0] + 2, q[1] + 6];
+    });
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(sPts[0][0], sPts[0][1]);
+    sPts.slice(1).forEach(q => ctx.lineTo(q[0], q[1]));
+    ctx.closePath();
+    ctx.fillStyle = isDark ? "rgba(0,0,0,0.38)" : "rgba(15,23,42,0.14)";
+    ctx.fill();
+    ctx.restore();
+  }
+
+  const prisms = rowsData.map((row, r) => {
+    const x0 = r * bL, x1 = x0 + bL * 0.94;
+    const y0 = 0, y1 = Math.min(cW, cols * bW + (row.vertLayers > 0 ? vertCols * bH : 0));
+    const z0 = 0, z1 = Math.min(cH, Math.max(row.layers * bH, row.vertLayers > 0 ? row.vertLayers * bW : 0));
+    const center = proj((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    return { x0, x1, y0, y1, z0, z1, layers: row.layers, vertLayers: row.vertLayers, group: row.group, depth: center[2] };
+  }).sort((a, b) => a.depth - b.depth);
+
+  const boxGridColor = isDark ? "rgba(10,14,22,0.48)" : "rgba(255,255,255,0.48)";
+
+  prisms.forEach(p => {
+    const col = COLORS[p.group];
+    const v = [
+      proj(p.x0,p.y0,p.z0), proj(p.x1,p.y0,p.z0), proj(p.x1,p.y1,p.z0), proj(p.x0,p.y1,p.z0),
+      proj(p.x0,p.y0,p.z1), proj(p.x1,p.y0,p.z1), proj(p.x1,p.y1,p.z1), proj(p.x0,p.y1,p.z1)
+    ];
+    const faces = [
+      { idx: [4,5,6,7], fill: col.top, kind: "top" },
+      { idx: [0,1,5,4], fill: col.front, kind: "frontY0" },
+      { idx: [1,2,6,5], fill: col.side, kind: "sideX1" },
+      { idx: [2,3,7,6], fill: col.front, kind: "frontY1" },
+      { idx: [3,0,4,7], fill: col.side, kind: "sideX0" }
+    ];
+
+    const ySplits = [];
+    for (let c = 1; c < cols; c++) {
+      const yy = c * bW;
+      if (yy > p.y0 + 1 && yy < p.y1 - 1) ySplits.push(yy);
+    }
+    if (p.vertLayers > 0 && vertCols > 0) {
+      const flatEnd = cols * bW;
+      if (flatEnd > p.y0 + 1 && flatEnd < p.y1 - 1) ySplits.push(flatEnd);
+      for (let vc = 1; vc < vertCols; vc++) {
+        const yy = flatEnd + vc * bH;
+        if (yy > p.y0 + 1 && yy < p.y1 - 1) ySplits.push(yy);
+      }
+    }
+    const zSplits = [];
+    for (let l = 1; l < p.layers; l++) {
+      const zz = l * bH;
+      if (zz > p.z0 + 1 && zz < p.z1 - 1) zSplits.push(zz);
+    }
+
+    faces.forEach(f => {
+      const a = v[f.idx[0]], b = v[f.idx[1]], c = v[f.idx[2]];
+      const cross = (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]);
+      if (cross < 0) {
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        f.idx.slice(1).forEach(k => ctx.lineTo(v[k][0], v[k][1]));
+        ctx.closePath();
+        ctx.fillStyle = f.fill;
+        ctx.fill();
+
+        // 상자 간 구분선 (줄·단 수 기준)
+        ctx.save();
+        ctx.strokeStyle = boxGridColor;
+        ctx.lineWidth = 0.65;
+        ctx.beginPath();
+        if (f.kind === "top") {
+          ySplits.forEach(yy => {
+            const p0 = proj(p.x0, yy, p.z1), p1 = proj(p.x1, yy, p.z1);
+            ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+          });
+        } else if (f.kind === "frontY0") {
+          zSplits.forEach(zz => {
+            const p0 = proj(p.x0, p.y0, zz), p1 = proj(p.x1, p.y0, zz);
+            ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+          });
+        } else if (f.kind === "frontY1") {
+          zSplits.forEach(zz => {
+            const p0 = proj(p.x0, p.y1, zz), p1 = proj(p.x1, p.y1, zz);
+            ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+          });
+        } else if (f.kind === "sideX1") {
+          ySplits.forEach(yy => {
+            const p0 = proj(p.x1, yy, p.z0), p1 = proj(p.x1, yy, p.z1);
+            ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+          });
+          zSplits.forEach(zz => {
+            const p0 = proj(p.x1, p.y0, zz), p1 = proj(p.x1, p.y1, zz);
+            ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+          });
+        } else if (f.kind === "sideX0") {
+          ySplits.forEach(yy => {
+            const p0 = proj(p.x0, yy, p.z0), p1 = proj(p.x0, yy, p.z1);
+            ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+          });
+          zSplits.forEach(zz => {
+            const p0 = proj(p.x0, p.y0, zz), p1 = proj(p.x0, p.y1, zz);
+            ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+          });
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // 외곽선
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        f.idx.slice(1).forEach(k => ctx.lineTo(v[k][0], v[k][1]));
+        ctx.closePath();
+        ctx.strokeStyle = f.kind === "top" ? topLight : cellStroke;
+        ctx.lineWidth = f.kind === "top" ? 0.9 : 0.7;
+        ctx.stroke();
+      }
+    });
+  });
+
+  // 3D 축별 숫자 표기: 회전 각도마다 가장 잘 보이는 앞쪽 바깥 모서리 자동 선택
+  const centerScreen = proj(cx, cy, cz);
+  const axisLabelColor = isDark ? "#CBD5E1" : "#334155";
+  const max3DLayers = rowsData.reduce((m, r) => Math.max(m, r.layers), 0);
+
+  // 1) 길이(X) 축 — 열 번호 (바닥 y=0 vs y=cW 중 화면 아래쪽 변 선택)
+  const yMid0 = proj(cL / 2, 0, 0), yMidW = proj(cL / 2, cW, 0);
+  const xEdgeY = yMid0[1] >= yMidW[1] ? 0 : cW;
+  const xEdgeDir = xEdgeY === 0 ? -1 : 1;
+  const xP0 = proj(0, xEdgeY, 0), xP1 = proj(cL, xEdgeY, 0);
+  const xEdgeLenPx = Math.hypot(xP1[0] - xP0[0], xP1[1] - xP0[1]);
+  if (xEdgeLenPx > 45 && rowsData.length > 0) {
+    const outVec = (() => {
+      const a = proj(cL / 2, xEdgeY, 0), b = proj(cL / 2, xEdgeY + xEdgeDir * 200, 0);
+      const len = Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1]));
+      return [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+    })();
+    const rowGapPx = xEdgeLenPx / Math.max(1, rowsData.length);
+    const rStep = rowGapPx < 18 ? Math.ceil(18 / Math.max(1, rowGapPx)) : 1;
+    ctx.font = "600 9.5px Pretendard, sans-serif";
+    ctx.fillStyle = axisLabelColor;
+    ctx.textAlign = "center";
+    rowsData.forEach((row, r) => {
+      if (r === 0 || (r + 1) % rStep === 0 || r === rowsData.length - 1) {
+        const pt = proj((r + 0.5) * bL, xEdgeY, 0);
+        const tx = Math.max(16, Math.min(w - 16, pt[0] + outVec[0] * 13));
+        const ty = Math.max(36, Math.min(h - 8, pt[1] + outVec[1] * 13 + 3));
+        ctx.fillText(r === rowsData.length - 1 ? `${r + 1}열` : String(r + 1), tx, ty);
+      }
+    });
+  }
+
+  // 2) 폭(Y) 축 — 가로 줄 수 (바닥 x=0 vs x=cL 중 화면 아래쪽 변 선택)
+  const xMid0 = proj(0, cW / 2, 0), xMidL = proj(cL, cW / 2, 0);
+  const yEdgeX = xMid0[1] >= xMidL[1] ? 0 : cL;
+  const yEdgeDir = yEdgeX === 0 ? -1 : 1;
+  const yP0 = proj(yEdgeX, 0, 0), yP1 = proj(yEdgeX, cW, 0);
+  const yEdgeLenPx = Math.hypot(yP1[0] - yP0[0], yP1[1] - yP0[1]);
+  if (yEdgeLenPx > 32 && cols > 0) {
+    const outVec = (() => {
+      const a = proj(yEdgeX, cW / 2, 0), b = proj(yEdgeX + yEdgeDir * 200, cW / 2, 0);
+      const len = Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1]));
+      return [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+    })();
+    const midY = proj(yEdgeX, (cols * bW) / 2, 0);
+    ctx.font = "600 9.5px Pretendard, sans-serif";
+    ctx.fillStyle = isDark ? "#93C5FD" : "#1D4ED8";
+    ctx.textAlign = "center";
+    const lbl = vertCols > 0 ? `가로 ${cols}+${vertCols}줄` : `가로 ${cols}줄`;
+    ctx.fillText(
+      lbl,
+      Math.max(28, Math.min(w - 28, midY[0] + outVec[0] * 14)),
+      Math.max(36, Math.min(h - 8, midY[1] + outVec[1] * 14 + 3))
+    );
+  }
+
+  // 3) 높이(Z) 축 — 세로 단수 (4개 수직 모서리 중 화면 가장 왼쪽 기둥 자동 선택)
+  const pillars = [
+    { x: 0, y: 0 }, { x: cL, y: 0 }, { x: cL, y: cW }, { x: 0, y: cW }
+  ].map(p => ({ ...p, sx: proj(p.x, p.y, cH / 2)[0] })).sort((a, b) => a.sx - b.sx);
+  const zPillar = pillars[0];
+  const zBot = proj(zPillar.x, zPillar.y, 0), zTop = proj(zPillar.x, zPillar.y, cH);
+  const zLenPx = Math.abs(zBot[1] - zTop[1]);
+  if (zLenPx > 32 && max3DLayers > 0) {
+    const zGapPx = (zLenPx * (bH / Math.max(1, cH)));
+    const zStep = zGapPx < 15 ? Math.ceil(15 / Math.max(1, zGapPx)) : 1;
+    ctx.font = "600 9.5px Pretendard, sans-serif";
+    ctx.fillStyle = axisLabelColor;
+    ctx.textAlign = "right";
+    for (let l = 1; l <= max3DLayers; l++) {
+      if (l === 1 || l % zStep === 0 || l === max3DLayers) {
+        const pt = proj(zPillar.x, zPillar.y, (l - 0.5) * bH);
+        const tx = Math.max(22, pt[0] - 8);
+        const ty = Math.max(36, Math.min(h - 10, pt[1] + 3));
+        ctx.fillText(l === max3DLayers ? `${l}단` : String(l), tx, ty);
+      }
+    }
+  }
+
+  // 안쪽 / 입구 방향 라벨 (상단 모서리 쪽으로 올려 하단 열 번호와 안 겹치게)
+  const frontLbl = proj(0, cW / 2, cH);
+  const doorLbl = proj(cL, cW / 2, cH);
+  ctx.font = "600 10.5px Pretendard, sans-serif";
+  ctx.fillStyle = labelColor;
+  ctx.textAlign = "center";
+  ctx.fillText(frontName, Math.max(36, Math.min(w - 36, frontLbl[0])), Math.max(42, frontLbl[1] - 6));
+  ctx.fillText("입구(도어)", Math.max(36, Math.min(w - 36, doorLbl[0])), Math.max(42, doorLbl[1] - 6));
+
+  // 3D 숫자 배지: 좌상단 회전 각도 · 우상단 총 열/박스 수
+  const yawDeg = Math.round(((rotAngle * 180 / Math.PI) % 360 + 540) % 360 - 180);
+  const pitchDeg = Math.round(elevAngle * 180 / Math.PI);
+  const totalBoxes = rowsData.reduce((s, r) => s + (r.total || 0), 0);
+  const badgeBg = isDark ? "rgba(15,23,42,0.68)" : "rgba(255,255,255,0.82)";
+  const badgeText = isDark ? "#E2E8F0" : "#1E293B";
+  ctx.font = "600 11px Pretendard, sans-serif";
+
+  const drawBadge = (text, x, align) => {
+    const padX = 8;
+    const tw = ctx.measureText(text).width;
+    const bw = tw + padX * 2;
+    const bh = 22;
+    const bx = align === "left" ? x : x - bw;
+    const by = 10;
+    ctx.fillStyle = badgeBg;
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(bx, by, bw, bh, 999);
+    } else {
+      ctx.rect(bx, by, bw, bh);
+    }
+    ctx.fill();
+    ctx.fillStyle = badgeText;
+    ctx.textAlign = "left";
+    ctx.fillText(text, bx + padX, by + 15);
+  };
+  drawBadge(`좌우 ${yawDeg}° · 상하 ${pitchDeg}°`, 10, "left");
+  drawBadge(`${rowsData.length}열 · ${totalBoxes.toLocaleString()}박스`, w - 10, "right");
+}
+
+// Drag to rotate 3D (horizontal & vertical)
+let dragging = false, lastX = 0, lastY = 0;
+const cv = $("view3d");
+cv.addEventListener("pointerdown", e => {
+  if (viewMode === "iso") {
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+  }
+});
+window.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  rotAngle += (e.clientX - lastX) * 0.01;
+  elevAngle = Math.max(0.05, Math.min(1.48, elevAngle + (e.clientY - lastY) * 0.008));
+  lastX = e.clientX;
+  lastY = e.clientY;
+  draw();
+});
+window.addEventListener("pointerup", () => { dragging = false; });
+window.addEventListener("resize", draw);
+
+// localStorage presets (key per preset, no 13-digit timestamp)
+function startEdit(p) {
+  applyPreset(p);
+  editingKey = p.key;
+  $("presetName").value = p.name || "";
+  $("saveBtn").textContent = "수정 저장";
+  $("saveEditText").textContent = `‘${p.name || `${p.bL}×${p.bW}×${p.bH}`}’ 수정 중 · 저장을 누르면 덮어써요`;
+  $("saveEdit").hidden = false;
+}
+
+function resetEditing() {
+  editingKey = null;
+  $("saveBtn").textContent = "저장";
+  $("saveEdit").hidden = true;
+  $("saveEditText").textContent = "";
+}
+
+function renderSaved() {
+  const list = $("savedList");
+  list.textContent = "";
+  const presets = getSavedPresets();
+  if (!presets.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-saved";
+    empty.textContent = "저장된 규격이 아직 없어요.";
+    list.appendChild(empty);
+    return;
+  }
+  presets.forEach(p => {
+    const k = p.key;
+    const row = document.createElement("div");
+    row.className = "saved-row";
+
+    const meta = document.createElement("div");
+    meta.className = "saved-meta";
+    const nameEl = document.createElement("div");
+    nameEl.className = "saved-name";
+    nameEl.textContent = p.name || `${p.bL}×${p.bW}×${p.bH}`;
+    const specEl = document.createElement("div");
+    specEl.className = "saved-spec";
+    const cont = CONTAINERS[p.contKey];
+    specEl.textContent = `${p.bL}×${p.bW}×${p.bH}mm · ${p.bKg}kg · ${cont ? cont.name : "직접 입력"} · 목표 ${Number(p.targetQty || 0).toLocaleString()}박스`;
+    meta.append(nameEl, specEl);
+
+    const actions = document.createElement("div");
+    actions.className = "saved-actions";
+
+    const applyBtn = document.createElement("button");
+    applyBtn.type = "button";
+    applyBtn.className = "btn-ghost apply";
+    applyBtn.textContent = "적용";
+    applyBtn.onclick = () => applyPreset(p);
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "btn-ghost";
+    editBtn.textContent = "수정";
+    editBtn.onclick = () => startEdit(p);
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn-ghost del";
+    delBtn.textContent = "삭제";
+    delBtn.onclick = () => {
+      localStorage.removeItem(k);
+      if (editingKey === k) resetEditing();
+      renderSaved();
+    };
+
+    actions.append(applyBtn, editBtn, delBtn);
+    row.append(meta, actions);
+    list.appendChild(row);
+  });
+}
+
+$("saveCancel").addEventListener("click", () => {
+  resetEditing();
+  $("presetName").value = "";
+});
+
+$("saveBtn").addEventListener("click", () => {
+  const fallbackName = `${$("bL").value}×${$("bW").value}×${$("bH").value}`;
+  const typed = $("presetName").value.trim();
+  let key;
+  let name;
+  if (editingKey) {
+    key = editingKey;
+    const existing = getSavedPresets().find(p => p.key === key);
+    name = typed || (existing && existing.name) || fallbackName;
+  } else {
+    key = nextPresetKey();
+    name = typed || fallbackName;
+  }
+  const payload = {
+    name,
+    contKey: currentContKey,
+    boxKey: currentBoxKey,
+    boxName: currentCatalogName || "",
+    cL: +$("cL").value,
+    cW: +$("cW").value,
+    cH: +$("cH").value,
+    cMaxW: +$("cMaxW").value,
+    headroom: +$("headroom").value,
+    bL: +$("bL").value,
+    bW: +$("bW").value,
+    bH: +$("bH").value,
+    bKg: +$("bKg").value,
+    targetQty: +$("targetQty").value,
+    useVert: $("useVert").checked
+  };
+  localStorage.setItem(key, JSON.stringify(payload));
+  $("presetName").value = "";
+  resetEditing();
+  renderSaved();
+});
+
+recalc();
+renderSaved();
+</script>
+
+<!-- [수익화 2] 하단 반응형 광고 / 쿠팡파트너스 제휴 영역 (외부 웹 호스팅 전용) -->
+<section class="card" style="text-align:center; padding:16px;" aria-label="광고 및 제휴 안내">
+  <div style="font-size:12px; color:var(--quiet); margin-bottom:6px;">
+    [외부 웹 배포용 광고 슬롯] AdSense 코드 또는 쿠팡파트너스 배너를 이 영역에 넣으세요.
+  </div>
+  <div style="font-size:11px; color:var(--faint);">
+    ※ 쿠팡파트너스 링크 게시 시 필수 문구: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+  </div>
+</section>
+
+</body>
+</html>
